@@ -1,10 +1,10 @@
 local status_ok, wk = pcall(require, "which-key")
 if status_ok then
   wk.add {
-    { "<leader>c", group = "Go" },
-    { "<leader>ca", "<cmd>GoAddTest<cr>", desc = "Add test" },
+    { "<leader>c",  group = "Go" },
+    { "<leader>ca", "<cmd>GoAddTest<cr>",    desc = "Add test" },
     { "<leader>cA", "<cmd>GoAddAllTest<cr>", desc = "Add all tests" },
-    { "<leader>ct", "<cmd>GoModTidy<cr>", desc = "go mod tidy" },
+    { "<leader>ct", "<cmd>GoModTidy<cr>",    desc = "go mod tidy" },
     { "<leader>cf", "<cmd>GoFillStruct<cr>", desc = "Fill struct" },
   }
 end
@@ -19,3 +19,4 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
   group = format_sync_grp,
 })
+

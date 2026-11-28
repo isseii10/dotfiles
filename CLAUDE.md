@@ -15,7 +15,7 @@
 
 ## skills
 
-- `skills/` の自作 skill は Nix ではなく `scripts/link-skills.sh` で `~/.claude/skills` と `~/.codex/skills` にリンクする。skill を足したら実行する。
+- `skills/` の自作 skill は `skills/default.nix` から `~/.claude/skills` と `~/.codex/skills` にリンクする。skill を足したら home-manager を再適用する。
 - 他人の skill はコピーせずプラグインで入れる (Claude Code / Codex とも `mattpocock-skills`)。
 
 ## herdr

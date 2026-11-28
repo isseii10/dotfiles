@@ -49,10 +49,12 @@ cd ~/dotfiles
 | [`karabiner`](karabiner/README.md) | kanata が使うドライバーのために入れている Karabiner-Elements の設定 (リマップはしていない)。掴ませないキーボードと上げ方はリンク先 |
 | `raycast` | Raycast の設定のエクスポート |
 | `skills` | Claude Code / Codex の自作 skill |
-| `scripts` | Nix の外でリンクするためのスクリプト |
 
 ## Nix の外で入れるもの
 
-- `skills/` の skill は `scripts/link-skills.sh` で `~/.claude/skills` と `~/.codex/skills` にリンクする。skill を足したら実行する。
 - herdr のプラグインは `herdr/default.nix` の `plugins` に書く。home-manager switch のたびに、まだ登録されていないものが入る。
 - kanata のバイナリと VIA のキーマップは手で入れる。手順は [`kanata/README.md`](kanata/README.md)。
+
+## skills
+
+- `skills/` の skill は `skills/default.nix` から `~/.claude/skills` と `~/.codex/skills` にリンクする。skill を足したら home-manager を再適用する。

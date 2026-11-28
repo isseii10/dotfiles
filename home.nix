@@ -14,6 +14,7 @@
     ./wezterm
     ./ghostty
     ./herdr
+    ./skills
     ./hunk
     ./nvim
     ./starship

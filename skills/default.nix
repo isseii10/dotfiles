@@ -7,9 +7,15 @@ let
     hunk-review = "${pkgs.hunk}/skills/hunk-review";
     herdr = "${pkgs.herdr}/share/skills/herdr/herdr";
   };
+  # バイナリに埋め込まれていて、コマンドで書き出す skill。ビルド時に書き出してリンクする
+  generatedSkills = {
+    resterm = "${pkgs.runCommand "resterm-skill" { } ''
+      ${pkgs.resterm}/bin/resterm skill --dir $out
+    ''}/resterm";
+  };
   # ツール側で置き場所が変わった skill は、リンクせずに警告だけ出す（適用は止めない）
   skillExists = src: builtins.pathExists "${src}/SKILL.md";
-  foundSkills = lib.filterAttrs (_: skillExists) packagedSkills;
+  foundSkills = lib.filterAttrs (_: skillExists) packagedSkills // generatedSkills;
   missingSkills = lib.filterAttrs (_: src: !skillExists src) packagedSkills;
   entries = builtins.readDir skillsDir;
   skillNames = builtins.filter

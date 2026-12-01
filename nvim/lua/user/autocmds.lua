@@ -5,6 +5,9 @@ vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
 })
 
 vim.filetype.add({
+  extension = {
+    rest = "http",
+  },
   pattern = {
     [".*/git/config"] = "gitconfig",
     [".*/zsh/zprofile"] = "zsh",

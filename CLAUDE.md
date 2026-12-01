@@ -16,6 +16,7 @@
 ## skills
 
 - `skills/` の自作 skill は `skills/default.nix` から `~/.claude/skills` と `~/.codex/skills` にリンクする。skill を足したら home-manager を再適用する。
+- ツール本体に同梱されている skill（hunk・herdr など）はコピーせず、`skills/default.nix` の `packagedSkills` にパッケージ内のパスを書いてリンクする。ツールを更新すると skill も追従する。
 - 他人の skill はコピーせずプラグインで入れる (Claude Code / Codex とも `mattpocock-skills`)。
 
 ## herdr

@@ -38,6 +38,7 @@ function M.config()
     "dart",
     "xml",
     "mermaid",
+    "http",
   }
   require("nvim-treesitter").install(parsers)
 
@@ -71,6 +72,7 @@ function M.config()
       "dart",
       "xml",
       "mermaid",
+      "http",
     },
     callback = function()
       -- syntax highlighting, provided by Neovim

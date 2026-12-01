@@ -11,3 +11,4 @@ cursor_line = "row"
 file_gap = 3
 hunk_gap = 2
 sidebar = true
+watch = true

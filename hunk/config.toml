@@ -12,3 +12,10 @@ file_gap = 3
 hunk_gap = 2
 sidebar = false
 watch = true
+
+[keybindings]
+# vim 風の横移動（Shift で 8 文字ずつ）。矢印キーも残す
+"hunk.review.scrollCodeLeft" = ["h", "shift+h", "left", "shift+left"]
+"hunk.review.scrollCodeRight" = ["l", "shift+l", "right", "shift+right"]
+# 既定で l に割り当てられている行番号の切り替えは外す
+"hunk.view.toggleLineNumbers" = false

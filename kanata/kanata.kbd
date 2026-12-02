@@ -50,8 +50,8 @@
   lsp (tap-hold 0 140 spc (layer-while-held sym))
 
   ;; ⌘ 単体で英数・かな。押している間は ⌘ になり、hjkl が矢印になる。
-  lm (tap-hold-press 0 200 eisu (multi lmet (layer-while-held nav)))
-  rm (tap-hold-press 0 200 kana (multi rmet (layer-while-held nav)))
+  lm (tap-hold-press 0 180 eisu (multi lmet (layer-while-held nav)))
+  rm (tap-hold-press 0 180 kana (multi rmet (layer-while-held nav)))
 
   ;; 本体キーボードの上の段。Apple シリコンの MacBook の刻印どおり。
   ;; fn を押している間は fnkeys レイヤーで素の F キーになる

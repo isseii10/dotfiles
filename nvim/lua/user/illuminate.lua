@@ -21,7 +21,6 @@ function M.config()
       "Trouble",
       "netrw",
       "lir",
-      "DiffviewFiles",
       "Outline",
       "Jaq",
       "spectre_panel",

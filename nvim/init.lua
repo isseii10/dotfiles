@@ -64,7 +64,6 @@ register "user.extras.render-markdown"
 register "user.extras.smart-splits"
 register "user.extras.treesj"
 register "user.extras.ufo"
-register "user.extras.wezterm-types"
 
 require "user.lazy"
 

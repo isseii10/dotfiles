@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if client.name == "markdown_oxide" and is_obsidian_file(vim.api.nvim_buf_get_name(bufnr)) then
       vim.schedule(function()
-        vim.lsp.stop_client(client.id)
+        client:stop()
       end)
       return
     end

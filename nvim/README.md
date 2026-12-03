@@ -116,7 +116,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 ### nvim-dev
 
 + [nvim-lua/plenary.nvim](https://dotfyle.com/plugins/nvim-lua/plenary.nvim)
-+ [DrKJeff16/wezterm-types](https://dotfyle.com/plugins/DrKJeff16/wezterm-types)
 + [ray-x/guihua.lua](https://dotfyle.com/plugins/ray-x/guihua.lua)
 + [kkharji/sqlite.lua](https://dotfyle.com/plugins/kkharji/sqlite.lua)
 + [MunifTanjim/nui.nvim](https://dotfyle.com/plugins/MunifTanjim/nui.nvim)

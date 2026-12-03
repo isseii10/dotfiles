@@ -23,21 +23,17 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 
 ## Plugins
 
-### ai
-
-+ [folke/sidekick.nvim](https://dotfyle.com/plugins/folke/sidekick.nvim)
 ### bars-and-lines
 
 + [SmiteshP/nvim-navic](https://dotfyle.com/plugins/SmiteshP/nvim-navic)
++ [LunarVim/breadcrumbs.nvim](https://dotfyle.com/plugins/LunarVim/breadcrumbs.nvim)
 + [luukvbaal/statuscol.nvim](https://dotfyle.com/plugins/luukvbaal/statuscol.nvim)
 ### color
 
 + [NvChad/nvim-colorizer.lua](https://dotfyle.com/plugins/NvChad/nvim-colorizer.lua)
 ### colorscheme
 
-+ [shaunsingh/nord.nvim](https://dotfyle.com/plugins/shaunsingh/nord.nvim)
 + [rmehri01/onenord.nvim](https://dotfyle.com/plugins/rmehri01/onenord.nvim)
-+ [AlexvZyl/nordic.nvim](https://dotfyle.com/plugins/AlexvZyl/nordic.nvim)
 ### comment
 
 + [JoosepAlviste/nvim-ts-context-commentstring](https://dotfyle.com/plugins/JoosepAlviste/nvim-ts-context-commentstring)
@@ -69,6 +65,9 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [windwp/nvim-autopairs](https://dotfyle.com/plugins/windwp/nvim-autopairs)
 + [echasnovski/mini.ai](https://dotfyle.com/plugins/echasnovski/mini.ai)
 + [windwp/nvim-ts-autotag](https://dotfyle.com/plugins/windwp/nvim-ts-autotag)
+### file-explorer
+
++ [FylerOrg/fyler.nvim](https://dotfyle.com/plugins/FylerOrg/fyler.nvim)
 ### folding
 
 + [kevinhwang91/nvim-ufo](https://dotfyle.com/plugins/kevinhwang91/nvim-ufo)
@@ -101,10 +100,10 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [mason-org/mason.nvim](https://dotfyle.com/plugins/mason-org/mason.nvim)
 + [mfussenegger/nvim-lint](https://dotfyle.com/plugins/mfussenegger/nvim-lint)
 + [neovim/nvim-lspconfig](https://dotfyle.com/plugins/neovim/nvim-lspconfig)
++ [b0o/schemastore.nvim](https://dotfyle.com/plugins/b0o/schemastore.nvim)
 ### markdown-and-latex
 
 + [MeanderingProgrammer/render-markdown.nvim](https://dotfyle.com/plugins/MeanderingProgrammer/render-markdown.nvim)
-+ [delphinus/md-render.nvim](https://dotfyle.com/plugins/delphinus/md-render.nvim)
 ### motion
 
 + [jinh0/eyeliner.nvim](https://dotfyle.com/plugins/jinh0/eyeliner.nvim)
@@ -139,6 +138,7 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 ### split-and-window
 
 + [mrjones2014/smart-splits.nvim](https://dotfyle.com/plugins/mrjones2014/smart-splits.nvim)
++ [ChmaraX/herdr-nvim](https://dotfyle.com/plugins/ChmaraX/herdr-nvim)
 + [nvim-zh/colorful-winsep.nvim](https://dotfyle.com/plugins/nvim-zh/colorful-winsep.nvim)
 ### startup
 
@@ -154,7 +154,7 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [echasnovski/mini.surround](https://dotfyle.com/plugins/echasnovski/mini.surround)
 ### terminal-integration
 
-+ [akinsho/toggleterm.nvim](https://dotfyle.com/plugins/akinsho/toggleterm.nvim)
++ [folke/snacks.nvim](https://dotfyle.com/plugins/folke/snacks.nvim)
 ### test
 
 + [nvim-neotest/neotest](https://dotfyle.com/plugins/nvim-neotest/neotest)
@@ -165,8 +165,8 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [folke/noice.nvim](https://dotfyle.com/plugins/folke/noice.nvim)
 ## Language Servers
 
-+ astro
 + bashls
++ buf_ls
 + clangd
 + cssls
 + dartls
@@ -174,11 +174,14 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + html
 + jsonls
 + lua_ls
++ markdown_oxide
 + nil_ls
 + prismals
 + pyright
 + rust_analyzer
 + tailwindcss
++ tombi
++ ts_ls
 + yamlls
 
 

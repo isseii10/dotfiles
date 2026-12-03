@@ -19,17 +19,12 @@ vim.filetype.add({
 vim.api.nvim_create_autocmd({ "FileType" }, {
   pattern = {
     "netrw",
-    "Jaq",
     "qf",
     "git",
     "help",
     "man",
     "lspinfo",
-    "oil",
-    "spectre_panel",
-    "lir",
     "DressingSelect",
-    "tsplayground",
     "",
   },
   callback = function()
@@ -76,7 +71,7 @@ vim.api.nvim_create_autocmd({ "TextYankPost" }, {
 })
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
-  pattern = { "gitcommit", "markdown", "NeogitCommitMessage" },
+  pattern = { "gitcommit", "markdown" },
   callback = function()
     vim.opt_local.wrap = true
     -- vim.opt_local.spell = true
@@ -100,11 +95,6 @@ vim.api.nvim_create_autocmd({ "ColorScheme" }, {
       "WinBar",
       "WinBarNC",
       "Pmenu",
-      -- explorer
-      "NvimTreeNormal",
-      "NvimTreeNormalNC",
-      "NeoTreeNormal",
-      "NeoTreeNormalNC",
       -- navic
       "NavicIconsFile",
       "NavicIconsModule",

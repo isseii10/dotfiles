@@ -8,14 +8,14 @@ M.config = function()
 
   local wk = require "which-key"
   wk.add {
-    { "<leader>gj", require("gitsigns").next_hunk, desc = "Next Hunk" },
-    { "<leader>gk", require("gitsigns").prev_hunk, desc = "Prev Hunk" },
+    { "<leader>gj", function() require("gitsigns").nav_hunk "next" end, desc = "Next Hunk" },
+    { "<leader>gk", function() require("gitsigns").nav_hunk "prev" end, desc = "Prev Hunk" },
     { "<leader>gp", require("gitsigns").preview_hunk, desc = "Preview Hunk" },
     { "<leader>gr", require("gitsigns").reset_hunk, desc = "Reset Hunk" },
     { "<leader>gb", require("gitsigns").blame_line, desc = "Blame" },
     { "<leader>gR", require("gitsigns").reset_buffer, desc = "Reset Buffer" },
-    { "<leader>gs", require("gitsigns").stage_hunk, desc = "Stage Hunk" },
-    { "<leader>gu", require("gitsigns").undo_stage_hunk, desc = "Undo Stage Hunk" },
+    -- stage 済みの hunk で押すと unstage になる (undo_stage_hunk は deprecated)
+    { "<leader>gs", require("gitsigns").stage_hunk, desc = "Stage / Unstage Hunk" },
     { "<leader>gd", "<cmd>Gitsigns diffthis HEAD<cr>", desc = "Git Diff" },
   }
 

@@ -84,9 +84,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [linrongbin16/gitlinker.nvim](https://dotfyle.com/plugins/linrongbin16/gitlinker.nvim)
 + [lewis6991/gitsigns.nvim](https://dotfyle.com/plugins/lewis6991/gitsigns.nvim)
 + [akinsho/git-conflict.nvim](https://dotfyle.com/plugins/akinsho/git-conflict.nvim)
-### github
-
-+ [pwntester/octo.nvim](https://dotfyle.com/plugins/pwntester/octo.nvim)
 ### golang
 
 + [ray-x/go.nvim](https://dotfyle.com/plugins/ray-x/go.nvim)

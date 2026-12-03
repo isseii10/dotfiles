@@ -1,8 +1,5 @@
 local M = {
   "nvim-lualine/lualine.nvim",
-  dependencies = {
-    "AndreM222/copilot-lualine",
-  },
   event = "VeryLazy",
 }
 
@@ -18,12 +15,9 @@ local function get_attached_clients()
 
   -- add client
   for _, client in pairs(buf_clients) do
-    if client.name ~= "copilot" and client.name ~= "null-ls" then
-      table.insert(buf_client_names, client.name)
-    end
+    table.insert(buf_client_names, client.name)
   end
 
-  -- Generally, you should use either null-ls or nvim-lint + formatter.nvim, not both.
   -- Add linters (from nvim-lint)
   local lint_s, lint = pcall(require, "lint")
   if lint_s then
@@ -73,34 +67,6 @@ local function get_attached_clients()
   return language_servers
 end
 
--- copilot-lualine
-local copilot_lualine = {
-  "copilot",
-  -- Default values
-  symbols = {
-    status = {
-      icons = {
-        enabled = " ",
-        sleep = " ", -- auto-trigger disabled
-        disabled = " ",
-        warning = " ",
-        unknown = " ",
-      },
-      hl = {
-        enabled = "#50FA7B",
-        sleep = "#AEB7D0",
-        disabled = "#6272A4",
-        warning = "#FFB86C",
-        unknown = "#FF5555",
-      },
-    },
-    spinners = "dots", -- has some premade spinners
-    spinner_color = "#6272A4",
-  },
-  show_colors = false,
-  show_loading = true,
-}
-
 local function rec()
   local r = vim.fn.reg_recording()
   if r ~= "" then
@@ -114,7 +80,6 @@ function M.config()
     options = {
       component_separators = { left = "", right = "" },
       section_separators = { left = "", right = "" },
-      ignore_focus = { "NvimTree" },
     },
     sections = {
       lualine_a = { "mode", rec },
@@ -137,14 +102,13 @@ function M.config()
         },
       },
       lualine_x = {
-        copilot_lualine,
         get_attached_clients,
         "filetype",
       },
       lualine_y = { "progress" },
       lualine_z = {},
     },
-    extensions = { "quickfix", "man", "fugitive" },
+    extensions = { "quickfix", "man" },
     tabline = {},
   }
 end

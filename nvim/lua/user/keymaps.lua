@@ -57,6 +57,10 @@ keymap("n", "A", function()
   end
 end, { expr = true, silent = true, noremap = true })
 
+-- コメントのトグル (Neovim 標準の gc を使う)
+keymap("n", "<leader>/", "gcc", { remap = true, desc = "Comment" })
+keymap("x", "<leader>/", "gc", { remap = true, desc = "Comment" })
+
 -- Terminal mode keymaps
 vim.api.nvim_set_keymap("t", "<C-;>", "<C-\\><C-n>", opts) -- escape
 vim.api.nvim_set_keymap("t", "<c-h>", "<C-\\><C-n><C-W>h", opts) -- win move

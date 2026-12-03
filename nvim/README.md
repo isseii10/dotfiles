@@ -36,8 +36,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [rmehri01/onenord.nvim](https://dotfyle.com/plugins/rmehri01/onenord.nvim)
 ### comment
 
-+ [JoosepAlviste/nvim-ts-context-commentstring](https://dotfyle.com/plugins/JoosepAlviste/nvim-ts-context-commentstring)
-+ [numToStr/Comment.nvim](https://dotfyle.com/plugins/numToStr/Comment.nvim)
 + [folke/todo-comments.nvim](https://dotfyle.com/plugins/folke/todo-comments.nvim)
 ### completion
 

@@ -1,5 +1,8 @@
 return {
   "mfussenegger/nvim-lint",
+  -- linter (eslint_d など) は mason で入れている。mason が PATH に mason/bin を足す前に
+  -- 最初のバッファで try_lint が走ると見つからずに失敗するので、先に mason を読み込む
+  dependencies = { "mason-org/mason.nvim" },
   event = {
     "BufReadPre",
     "BufNewFile",

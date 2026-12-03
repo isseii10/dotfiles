@@ -29,7 +29,7 @@
         # unfree は明示したものだけ許可する
         config.allowUnfreePredicate =
           pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [ ];
+          builtins.elem (nixpkgs.lib.getName pkg) [ "google-chrome" ];
       };
     in
     {

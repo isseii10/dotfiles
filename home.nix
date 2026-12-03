@@ -150,9 +150,12 @@
   #
   home.sessionVariables = {
     # EDITOR = "emacs";
+    # mmdc (mermaid-cli) が図を描くときに裏で起動するブラウザ。nixpkgs の chromium は darwin に
+    # ないので google-chrome を使う。home.packages には入れず、パスで参照するだけにしている
+    # (入れると ~/Applications/Home Manager Apps にアプリとして並び、App Management で守られる)
     PUPPETEER_EXECUTABLE_PATH =
       if pkgs.stdenv.hostPlatform.isDarwin
-      then "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      then "${pkgs.google-chrome}/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
       else "${pkgs.chromium}/bin/chromium";
     SQLITE_LIB_PATH =
       if pkgs.stdenv.hostPlatform.isDarwin then

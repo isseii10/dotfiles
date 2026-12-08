@@ -27,6 +27,7 @@ function M.config()
     { "<leader>g", group = "Git" },
     { "gs", group = "Surround" },
     { "<leader>l", group = "LSP" },
+    { "<leader>o", group = "Obsidian" },
     { "<leader>p", group = "Plugins" },
     { "<leader>t", group = "Test" },
     { "<leader>x", group = "Trouble" },

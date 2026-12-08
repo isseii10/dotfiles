@@ -51,6 +51,20 @@ function M.init()
       end
     end,
   })
+
+  -- vault 内は obsidian.nvim の :Obsidian open、vault 外は macOS の open -a でアプリに渡す
+  -- (Obsidian 1.14.2 以降は vault 外の md を外部ファイルとしてタブで開ける)
+  -- vault 外でも使えるよう、プラグインの読み込みを待たずにここで登録する
+  vim.keymap.set("n", "<leader>oo", function()
+    local path = vim.api.nvim_buf_get_name(0)
+    if path ~= "" and in_vault(path) then
+      vim.cmd "Obsidian open"
+    elseif path ~= "" and vim.uv.fs_stat(path) then
+      vim.fn.jobstart { "open", "-a", "Obsidian", path }
+    else
+      vim.notify("保存済みのファイルではありません", vim.log.levels.WARN)
+    end
+  end, { desc = "open in obsidian" })
 end
 
 function M.config()
@@ -175,15 +189,6 @@ function M.config()
   end
 
   require("which-key").add {
-    {
-      "<leader>o",
-      group = "Obsidian",
-    },
-    {
-      "<leader>oo",
-      "<cmd>Obsidian open<cr>",
-      desc = "open obsidian",
-    },
     {
       "<leader>on",
       "<cmd>Obsidian new<cr>",

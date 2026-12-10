@@ -8,6 +8,12 @@ prSections:
 - title: Involved
   filters: is:open involves:@me -author:@me
   type: null
+- title: Reviewed
+  filters: is:open reviewed-by:@me -author:@me
+  type: null
+- title: Org PRs
+  filters: is:open org:showcase-gig-platform -author:@me -is:draft
+  type: null
 issuesSections:
 - title: My Issues
   filters: is:open author:@me

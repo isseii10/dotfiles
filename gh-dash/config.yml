@@ -1,4 +1,8 @@
 prSections:
+# smartFilteringAtLaunch で起動したリポジトリに絞られる。リポジトリの外では GitHub 全体になる
+- title: Repo PRs
+  filters: is:open -is:draft
+  type: null
 - title: Needs My Review
   filters: is:open review-requested:@me
   type: null
@@ -7,10 +11,6 @@ prSections:
   type: null
 - title: Reviewed
   filters: is:open reviewed-by:@me -author:@me
-  type: null
-# smartFilteringAtLaunch で起動したリポジトリに絞られる。リポジトリの外では GitHub 全体になる
-- title: Repo PRs
-  filters: is:open -is:draft
   type: null
 issuesSections:
 - title: My Issues

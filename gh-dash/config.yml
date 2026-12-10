@@ -73,29 +73,29 @@ theme:
     table:
       showSeparator: true
       compact: false
-  # Tokyo Night (WezTerm と同じ配色)
+  # ANSI 番号 (0-15) で指定し、ターミナル (Ghostty) のパレットに従わせる
   colors:
     text:
-      primary: "#c0caf5"
-      secondary: "#7aa2f7"
-      inverted: "#1a1b26"
-      faint: "#565f89"
-      warning: "#e0af68"
-      success: "#9ece6a"
-      error: "#f7768e"
+      primary: "7"
+      secondary: "4"
+      inverted: "0"
+      faint: "8"
+      warning: "3"
+      success: "2"
+      error: "1"
     background:
-      selected: "#283457"
+      selected: "0"
     border:
-      primary: "#3b4261"
-      secondary: "#7aa2f7"
-      faint: "#292e42"
+      primary: "8"
+      secondary: "4"
+      faint: "0"
     icon:
-      newcontributor: "#73daca"
-      contributor: "#7dcfff"
-      collaborator: "#bb9af7"
-      member: "#7aa2f7"
-      owner: "#ff9e64"
-      unknownrole: "#565f89"
+      newcontributor: "6"
+      contributor: "14"
+      collaborator: "5"
+      member: "4"
+      owner: "11"
+      unknownrole: "8"
 pager:
   diff: ""
 confirmQuit: false

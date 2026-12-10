@@ -13,7 +13,7 @@ prSections:
   type: null
 # smartFilteringAtLaunch で起動したリポジトリに絞られる。リポジトリの外では GitHub 全体になる
 - title: Repo PRs
-  filters: is:open -author:@me -is:draft
+  filters: is:open -is:draft
   type: null
 issuesSections:
 - title: My Issues

@@ -11,8 +11,9 @@ prSections:
 - title: Reviewed
   filters: is:open reviewed-by:@me -author:@me
   type: null
-- title: Org PRs
-  filters: is:open org:showcase-gig-platform -author:@me -is:draft
+# smartFilteringAtLaunch で起動したリポジトリに絞られる。リポジトリの外では GitHub 全体になる
+- title: Repo PRs
+  filters: is:open -author:@me -is:draft
   type: null
 issuesSections:
 - title: My Issues

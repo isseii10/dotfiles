@@ -77,7 +77,7 @@ theme:
   colors:
     text:
       primary: "7"
-      secondary: "4"
+      secondary: "6"
       inverted: "0"
       faint: "8"
       warning: "3"
@@ -87,7 +87,7 @@ theme:
       selected: "0"
     border:
       primary: "8"
-      secondary: "4"
+      secondary: "6"
       faint: "0"
     icon:
       newcontributor: "6"

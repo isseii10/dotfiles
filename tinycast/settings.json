@@ -3,7 +3,7 @@
     "launcherShortcut": "cmd+space",
     "showInMenuBar": true,
     "automaticallyCheckForUpdates": true,
-    "popToRootSeconds": 90,
+    "popToRootSeconds": 0,
     "escapeKeyBehavior": "navigateBackOrClose",
     "autoSwitchInputSource": null,
     "supportReminders": true,
@@ -191,10 +191,15 @@
     "aliases": {},
     "customSizes": [
       {
+        "id": "0b3723e0-e0da-8b82-8041-225128635df0",
         "name": "Width 90%",
         "width": "90%",
         "height": "100%",
         "position": "center",
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
         "shortcut": null,
         "alias": null
       }

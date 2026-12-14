@@ -108,14 +108,14 @@
     "language": null
   },
   "fileSearch": {
-    "enabled": false,
+    "enabled": true,
     "scopes": [
       "~"
     ],
     "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
-    "showInLauncher": false,
+    "showInLauncher": true,
     "commands": {}
   },
   "notes": {

@@ -33,8 +33,8 @@
       "karabiner-elements"
       "obsidian"
       "qmk-toolbox"
-      "raycast"
       "scroll-reverser"
+      "tinycast"
       "wezterm"
     ];
   };

@@ -7,7 +7,7 @@
     "escapeKeyBehavior": "navigateBackOrClose",
     "autoSwitchInputSource": null,
     "supportReminders": true,
-    "language": "ja"
+    "language": "en"
   },
   "appearance": {
     "theme": "system",
@@ -139,7 +139,7 @@
     "commands": {}
   },
   "windowManagement": {
-    "enabled": false,
+    "enabled": true,
     "showInLauncher": true,
     "gap": 0,
     "cycle": "off",
@@ -189,7 +189,16 @@
       "next-space": null
     },
     "aliases": {},
-    "customSizes": [],
+    "customSizes": [
+      {
+        "name": "Width 90%",
+        "width": "90%",
+        "height": "100%",
+        "position": "center",
+        "shortcut": null,
+        "alias": null
+      }
+    ],
     "layouts": [],
     "rooms": [],
     "commands": {}

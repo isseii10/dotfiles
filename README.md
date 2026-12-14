@@ -47,7 +47,7 @@ cd ~/dotfiles
 | [`kanata`](kanata/README.md) | キーボードのリマップ (Neo Ergo と MacBook 本体)。VIA・Karabiner との分担と入れ方はリンク先 |
 | `via` | キーボードごとの VIA のキーマップ |
 | [`karabiner`](karabiner/README.md) | kanata が使うドライバーのために入れている Karabiner-Elements の設定 (リマップはしていない)。掴ませないキーボードと上げ方はリンク先 |
-| `tinycast` | Tinycast で取り込むスクリプトコマンド (Raycast と同じ形式) |
+| `tinycast` | Tinycast の設定 (`settings.json`) |
 | `skills` | Claude Code / Codex の自作 skill |
 
 ## Nix の外で入れるもの

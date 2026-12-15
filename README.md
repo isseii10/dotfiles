@@ -12,7 +12,9 @@ cd ~/dotfiles
 ./init.sh
 ```
 
-`init.sh` は Nix が無ければ入れ、macOS では nix-darwin と home-manager、Linux では home-manager を適用する。
+`init.sh` は Nix (macOS では Homebrew も) が無ければ入れ、macOS では nix-darwin と home-manager、Linux では home-manager を適用する。初回は `darwin-rebuild` も `home-manager` もまだ無いので、`make` ではなく `init.sh` を使う。終わったらターミナルを開き直す。
+
+- nix-darwin の適用が `Unexpected files in /etc` で止まったら、挙がったファイル (Nix のインストーラが書き換えた `/etc/zshrc` など) を `*.before-nix-darwin` に改名して `./init.sh` をやり直す。
 
 ## 反映
 

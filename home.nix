@@ -26,6 +26,7 @@
     ./resterm
     ./terminfo
     ./tinycast
+    ./mise
   ];
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -86,7 +87,6 @@
       imagemagick
       mermaid-cli
       plantuml
-      mise
       protobuf
       shellcheck
       uv

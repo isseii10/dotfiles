@@ -1,0 +1,5 @@
+# グローバルに使うランタイム。Mason が LSP やフォーマッタを入れるのに npm・go・python3 (>=3.11) を使う。
+[tools]
+node = "lts"
+go = "latest"
+python = "3.12"

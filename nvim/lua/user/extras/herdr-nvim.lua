@@ -23,7 +23,7 @@ local function send_file()
   local function deliver(agent)
     -- 常に絶対パスで送る
     local path = vim.fn.fnamemodify(file, ":p")
-    local ok, derr = require("herdr-nvim.dispatch").send(agent.pane_id, "@" .. path .. " ")
+    local ok, derr = agents.send(agent.pane_id, "@" .. path .. " ")
     if not ok then
       vim.notify("herdr-nvim: " .. derr, vim.log.levels.ERROR)
       return
@@ -41,11 +41,12 @@ end
 
 -- as / aS で送る文章から "Code review comments from my editor (repo: ..., branch: ...):" の見出しを外す
 -- 元の実装: herdr-nvim/lua/herdr-nvim/prompt.lua (内部モジュールなのでプラグイン更新で壊れる可能性がある)
-local function format_prompt(items)
+local function format_prompt(items, opts)
+  local prompt = require "herdr-nvim.prompt"
   local lines = {}
   for i, item in ipairs(items) do
     local c = item.comment
-    table.insert(lines, string.format("%d. %s:%d-%d", i, c.file, c.start_line, c.end_line))
+    table.insert(lines, string.format("%d. %s", i, prompt.location(c, (opts or {}).cwd)))
     for j = 1, math.min(3, #(item.snippet or {})) do
       table.insert(lines, "   > " .. item.snippet[j])
     end
@@ -56,14 +57,15 @@ local function format_prompt(items)
   return table.concat(lines, "\n")
 end
 
--- 送信に成功したら送り先のエージェントにフォーカスを移す (as / aS / ai / af すべて dispatch.send を通る)
+-- 送信に成功したら送り先のエージェントにフォーカスを移す (as / aS / ai / af すべて agents.send を通る)
+-- herdr CLI で動かせるのは TUI のペインだけなので、Herdr app (hc) 経由のときは何もしない
 -- herdr-nvim の内部モジュールを使っているので、プラグイン更新で壊れる可能性がある
 local function focus_after_send()
-  local dispatch = require "herdr-nvim.dispatch"
-  local send = dispatch.send
-  dispatch.send = function(pane_id, ...)
+  local agents = require "herdr-nvim.agents"
+  local send = agents.send
+  agents.send = function(pane_id, ...)
     local ok, err = send(pane_id, ...)
-    if ok then
+    if ok and require("herdr-nvim.exec").host() == "tui" then
       vim.system { "herdr", "agent", "focus", pane_id }
     end
     return ok, err

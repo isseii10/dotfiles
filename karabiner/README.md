@@ -12,6 +12,7 @@ Karabiner は初期設定でキーボードを掴むので、kanata と取り合
 |---|---|---|
 | MacBook 本体のキーボード | `{is_keyboard}` だけ、または `{is_keyboard, 1452, 641}` | Mac によって vendor/product の ID があるものとないものがあるので、両方入れている |
 | Neo Ergo | `{is_keyboard, is_pointing_device, 65534, 75}` と `{is_keyboard, 65534, 75}` | 口が2つある |
+| Keychron K2 (USB) | `{is_keyboard, is_pointing_device, 1452, 591}` と `{is_keyboard, 1452, 591}` | 口が2つある。Apple のキーボードの ID を名乗っている (Karabiner の仮想キーボードも同じ ID だが、`is_virtual_device` が付くので別物として扱われる) |
 | ELECOM のマウスのレシーバー | `{is_keyboard, 1390, 4351}` | ボタンに割り当てたキー操作が通る口。マウスの口は Karabiner が初期設定で掴まない |
 
 EventViewer には、`ignore` した機器の信号も表示される (横から見ているだけ)。

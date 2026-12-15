@@ -7,7 +7,7 @@
 | どこで | 何を | ファイル |
 |---|---|---|
 | VIA (キーボード本体) | **配置**: 1キーに1キーコード。Mac 向けの修飾キーの並び、Caps の位置、右 space を `KC_F24` にするなど。Bluetooth・RGB の Fn レイヤーもここ | `via/<キーボード>/layout.json` |
-| kanata | **押し方**で変わるもの: tap/hold、記号レイヤー、`'`↔`"`・`;`↔`:`、⌘ 単体で英数・かな、⌘+hjkl、Caps→Control。Neo Ergo と MacBook 本体のキーボードの両方 | `kanata/kanata.kbd` |
+| kanata | **押し方**で変わるもの: tap/hold、記号レイヤー、`'`↔`"`・`;`↔`:`、⌘ 単体で英数・かな、⌘+hjkl、Caps→Control。Neo Ergo・Keychron K2・MacBook 本体のキーボード | `kanata/kanata.kbd` |
 | Karabiner-Elements | リマップはしない。kanata が使うドライバー (VirtualHIDDevice) を入れて更新するためだけに残している。キーボードは kanata と取り合わないようすべて `ignore`。詳しくは [`karabiner/README.md`](../karabiner/README.md) | `karabiner/karabiner.json` |
 
 VIA を配置だけにしておくと、kanata のない環境でも Mac 向けの並びのまま打てる。押し方の判定は kanata に一本化しているので、VIA の LT・MT の代わりに kanata の tap-hold を使う。
@@ -21,10 +21,11 @@ space は左右どちらも、タップで space・ホールドで記号レイ�
 
 ## キーボードを増やすとき
 
-kanata は1つのプロセスが1つの設定ファイルを読む。`kanata.kbd` は Neo Ergo と本体キーボードを `macos-dev-names-include` で掴んでいる。右 space の F24 は Neo Ergo にしかないので、本体キーボードの記号レイヤーは space (左 space と同じ時間だけの判定) で使う。本体キーボードの上の段 (明るさ・音量など) だけは `definputdevices` で押されたキーボードを見分けて振り替えている (kanata 経由だと macOS が素の F キーとして受け取るため)。
+kanata は1つのプロセスが1つの設定ファイルを読む。`kanata.kbd` は Neo Ergo・Keychron K2・本体キーボードを `macos-dev-names-include` で掴んでいる。右 space の F24 は Neo Ergo にしかないので、K2 と本体キーボードの記号レイヤーは space (左 space と同じ時間だけの判定) で使う。本体キーボードの上の段 (明るさ・音量など) だけは `definputdevices` で押されたキーボードを見分けて振り替えている (kanata 経由だと macOS が素の F キーとして受け取るため)。
 
 - **同じ配列で使うキーボード**: `kanata.kbd` の `macos-dev-names-include` に名前を足す (名前は `sudo /opt/kanata/bin/kanata --list`)。
-  kanata は起動時につながっていたキーボードしか登録しない (登録したものは抜き差ししても掴み直す)。後からつなぐキーボードは、`kanata/darwin.nix` の見張り役 (`dev.kanata.rescan`、10秒おき) がつながった瞬間に kanata を起動し直して掴ませる。見張る名前は今 Neo Ergo だけなので、足したキーボードも後からつなぐならスクリプトに足す。
+  kanata は起動時につながっていたキーボードしか登録しない (登録したものは抜き差ししても掴み直す)。後からつなぐキーボードは、`kanata/darwin.nix` の見張り役 (`dev.kanata.rescan`、10秒おき) がつながった瞬間に kanata を起動し直して掴ませる。見張る名前は Neo Ergo と Keychron K2 なので、足したキーボードも後からつなぐならスクリプトの名前の一覧に足す。
+  Karabiner の `ignore` にも足す (足さないと Karabiner が先に掴む。[`karabiner/README.md`](../karabiner/README.md))。
 - **配列が違うキーボード**: キーボードごとの設定ファイル (`kanata/<キーボード>.kbd`、`via/<キーボード>/` と同じ名前) と LaunchDaemon (`kanata/darwin.nix`) を1つずつ足す。そのときに `kanata.kbd` も `kanata/neo_ergo.kbd` に改名し、LaunchDaemon の名前も揃える。
 
 ## 入れ方 (macOS)

@@ -5,21 +5,32 @@
 # ユーザー名の違う Mac でもそのまま使える。
 let
   # kanata は起動時につながっていたキーボードしか登録しない (抜き差しなら掴み直す)。
-  # 起動時になかった Neo Ergo を後から掴ませるため、つながった瞬間に kanata を起動し直す。
+  # 起動時になかった外付けキーボードを後から掴ませるため、どれかが新しくつながった瞬間に kanata を起動し直す。
+  # 名前は kanata.kbd の macos-dev-names-include と揃える。
   rescan = pkgs.writeShellScript "kanata-rescan" ''
     state=/var/run/dev.kanata.rescan.present
     # hidutil はつながっている HID デバイスだけを一覧にする。ioreg で全プロパティを出すより十数倍軽い
-    if /usr/bin/hidutil list | /usr/bin/grep -q ' Neo Ergo '; then
-      now=1
-    else
-      now=0
-    fi
-    prev=$(/bin/cat "$state" 2>/dev/null || echo 0)
+    list=$(/usr/bin/hidutil list)
+    now=""
+    for name in "Neo Ergo" "Keychron K2"; do
+      if echo "$list" | /usr/bin/grep -q " $name "; then
+        now="$now$name;"
+      fi
+    done
+    prev=$(/bin/cat "$state" 2>/dev/null)
     echo "$now" > "$state"
-    if [ "$now" = 1 ] && [ "$prev" = 0 ]; then
-      echo "$(/bin/date '+%H:%M:%S') Neo Ergo connected, restarting kanata"
-      /bin/launchctl kickstart -k system/dev.kanata.kanata
-    fi
+    # 前回なかった名前が今回あれば、新しくつながったとみなす
+    IFS=';'
+    for name in $now; do
+      case ";$prev" in
+        *";$name;"*) ;;
+        *)
+          echo "$(/bin/date '+%H:%M:%S') $name connected, restarting kanata"
+          /bin/launchctl kickstart -k system/dev.kanata.kanata
+          break
+          ;;
+      esac
+    done
   '';
 in
 {

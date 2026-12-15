@@ -1,12 +1,12 @@
-;; Neo Ergo と MacBook 本体のキーボード用の kanata 設定。VIA・Karabiner との分担 (右 space が F24 なのはなぜか、など) は kanata/README.md。
+;; Neo Ergo・Keychron K2・MacBook 本体のキーボード用の kanata 設定。VIA・Karabiner との分担 (右 space が F24 なのはなぜか、など) は kanata/README.md。
 ;;
 ;; 緊急停止: 左 Control + Space + Esc を同時押し。
 
 (defcfg
   ;; Karabiner の仮想キーボードを掴むと出力が戻ってきてループするので、名前で絞る。
-  ;; 本体キーボードは右 space (F24) がないので、記号レイヤーは space (左 space と同じ判定) で使う
-  macos-dev-names-include ("Neo Ergo" "Apple Internal Keyboard / Trackpad")
-  ;; Neo Ergo がつながっていなくても終了せず、つながったら掴む (起動し直しを繰り返さない)
+  ;; K2 と本体キーボードは右 space (F24) がないので、記号レイヤーは space (左 space と同じ判定) で使う
+  macos-dev-names-include ("Neo Ergo" "Keychron K2" "Apple Internal Keyboard / Trackpad")
+  ;; 外付けキーボードがつながっていなくても終了せず、つながったら掴む (起動し直しを繰り返さない)
   macos-continue-if-no-devs-found yes
   ;; defsrc にないキーもそのまま通し、unmod が修飾キーの状態を追えるようにする
   process-unmapped-keys yes
@@ -14,12 +14,13 @@
   log-layer-changes no
 )
 
-;; 本体キーボードの上の段を、Mac の初期状態と同じく明るさ・音量などにする。
+;; 本体キーボードと Keychron K2 の上の段を、Mac の初期状態と同じく明るさ・音量などにする。
 ;; Karabiner が肩代わりしていた処理で、kanata 経由だと macOS は素の F キーとして受け取るため。
 ;; Neo Ergo の F キーはそのまま F キーにしたいので、押されたキーボードで分ける。
-(defvar id-internal 1)
+(defvar id-internal 1 id-k2 2)
 (definputdevices
   $id-internal ((name "Apple Internal Keyboard"))
+  $id-k2 ((name "Keychron K2"))
 )
 
 (defsrc
@@ -53,20 +54,20 @@
   lm (tap-hold-press 0 180 eisu (multi lmet (layer-while-held nav)))
   rm (tap-hold-press 0 180 kana (multi rmet (layer-while-held nav)))
 
-  ;; 本体キーボードの上の段。Apple シリコンの MacBook の刻印どおり。
+  ;; 本体キーボードと K2 の上の段。Apple シリコンの MacBook の刻印どおり (K2 の刻印とは F3〜F6 が違う)。
   ;; fn を押している間は fnkeys レイヤーで素の F キーになる
-  f1  (switch ((device-history $id-internal 1)) brdn break () f1 break)
-  f2  (switch ((device-history $id-internal 1)) brup break () f2 break)
-  f3  (switch ((device-history $id-internal 1)) mctl break () f3 break)
-  f4  (switch ((device-history $id-internal 1)) sls  break () f4 break)
-  f5  (switch ((device-history $id-internal 1)) dtn  break () f5 break)
-  f6  (switch ((device-history $id-internal 1)) dnd  break () f6 break)
-  f7  (switch ((device-history $id-internal 1)) prev break () f7 break)
-  f8  (switch ((device-history $id-internal 1)) pp   break () f8 break)
-  f9  (switch ((device-history $id-internal 1)) next break () f9 break)
-  f10 (switch ((device-history $id-internal 1)) mute break () f10 break)
-  f11 (switch ((device-history $id-internal 1)) vold break () f11 break)
-  f12 (switch ((device-history $id-internal 1)) volu break () f12 break)
+  f1  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) brdn break () f1 break)
+  f2  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) brup break () f2 break)
+  f3  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) mctl break () f3 break)
+  f4  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) sls  break () f4 break)
+  f5  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) dtn  break () f5 break)
+  f6  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) dnd  break () f6 break)
+  f7  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) prev break () f7 break)
+  f8  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) pp   break () f8 break)
+  f9  (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) next break () f9 break)
+  f10 (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) mute break () f10 break)
+  f11 (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) vold break () f11 break)
+  f12 (switch ((or (device-history $id-internal 1) (device-history $id-k2 1))) volu break () f12 break)
   ;; fn そのものも送る (地球儀キーとしての入力切り替えなどのため)
   fn  (multi fn (layer-while-held fnkeys))
 
@@ -103,7 +104,7 @@
   _    _    _    _    _    _    _    _    _    _    _    _    _
 )
 
-;; fn を押している間 (本体キーボードの上の段を素の F キーにする)
+;; fn を押している間 (本体キーボードと K2 の上の段を素の F キーにする)
 (deflayer fnkeys
   _    _    _    _    _    _    _    _    _    _    _    _    _
   _    _    _    _    _    _    _    _    _    _    _

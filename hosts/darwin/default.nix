@@ -26,7 +26,6 @@
     # karabiner はドライバとデーモンを入れるので、もともと brew に任せている
     # (nix-darwin のモジュールは nixpkgs 更新のたびに入力監視の許可を付け直す必要が出やすい)。
     casks = [
-      "arc"
       "claude"
       "codex"
       "ghostty"
@@ -34,6 +33,7 @@
       "obsidian"
       "qmk-toolbox"
       "scroll-reverser"
+      "thebrowsercompany-dia"
       "tinycast"
       "wezterm"
     ];

@@ -29,6 +29,7 @@
       "claude"
       "codex"
       "ghostty"
+      "jetbrains-toolbox"
       "karabiner-elements"
       "obsidian"
       "qmk-toolbox"

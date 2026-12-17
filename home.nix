@@ -22,6 +22,7 @@
     ./lazygit
     ./delta
     ./superfile
+    ./gh
     ./gh-dash
     ./resterm
     ./terminfo
@@ -79,8 +80,7 @@
       zoxide
 
       # Development tools
-      gh
-      gh-dash
+      gh-dash # herdr の popup が gh-dash を直接呼ぶ。gh 本体と拡張は gh/default.nix
       grpcurl
       herdr
       hunk

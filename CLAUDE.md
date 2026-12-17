@@ -19,6 +19,11 @@
 - ツール本体に同梱されている skill（hunk・herdr など）はコピーせず、`skills/default.nix` の `packagedSkills` にパッケージ内のパスを書いてリンクする。ツールを更新すると skill も追従する。バイナリに埋め込まれていてコマンドで書き出す skill (resterm など) は、`generatedSkills` でビルド時に書き出してリンクする。
 - 他人の skill はコピーせずプラグインで入れる (Claude Code / Codex とも `mattpocock-skills`)。
 
+## gh
+
+- gh 本体・`config.yml`・拡張は `gh/default.nix` の `programs.gh` で管理する。拡張は `extensions` に nixpkgs のパッケージを足す（`~/.local/share/gh/extensions` を丸ごとリンクするので、`gh extension install` では足さない）。
+- `hosts.yml`（ログイン情報）は管理しない。端末ごとに `gh auth login` で作る。
+
 ## herdr
 
 - config.toml の `plugin_action` が使うプラグインは `herdr/default.nix` の `plugins` に足す。home-manager switch の activation が、まだ登録されていないものを入れる。

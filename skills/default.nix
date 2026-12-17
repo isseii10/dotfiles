@@ -6,6 +6,7 @@ let
   packagedSkills = {
     hunk-review = "${pkgs.hunk}/skills/hunk-review";
     herdr = "${pkgs.herdr}/share/skills/herdr/herdr";
+    gh-stack = "${pkgs.gh-stack}/share/skills/gh-stack/gh-stack";
   };
   # バイナリに埋め込まれていて、コマンドで書き出す skill。ビルド時に書き出してリンクする
   generatedSkills = {

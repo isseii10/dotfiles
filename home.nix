@@ -24,6 +24,7 @@
     ./superfile
     ./gh
     ./gh-dash
+    ./pup
     ./resterm
     ./terminfo
     ./tinycast

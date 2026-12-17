@@ -25,6 +25,9 @@
     # アプリは App Management で守られ、権限のないシェル (herdr のペインなど) から適用できなくなる。
     # karabiner はドライバとデーモンを入れるので、もともと brew に任せている
     # (nix-darwin のモジュールは nixpkgs 更新のたびに入力監視の許可を付け直す必要が出やすい)。
+    # nixpkgs に無い CLI だけ brew で入れる。pup (Datadog CLI) の skill と agent は pup/default.nix で入れる
+    taps = [ "datadog-labs/pack" ];
+    brews = [ "datadog-labs/pack/pup" ];
     casks = [
       "claude"
       "codex"

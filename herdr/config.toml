@@ -127,6 +127,18 @@ width = "90%"
 height = "90%"
 description = "gh-dash"
 
+# ctrl+\: snacks.terminal のようにトグルできるターミナルを popup で開く。popup の中でもう一度 ctrl+\ で閉じる
+#   nvim と同じキーにしている。herdr が先に取るので、herdr の中では nvim のペインでもこの popup が開く
+#   (herdr の外の nvim では snacks.terminal が開く)。シェルの ctrl+\ (SIGQUIT) は使えなくなる
+#   workspace ごとに tmux のセッションを1つ持ち、閉じても裏で生きている (scripts/popup-terminal.sh)
+[[keys.command]]
+key = "ctrl+backslash"
+type = "popup"
+command = "$HOME/.config/herdr/scripts/popup-terminal.sh"
+width = "80%"
+height = "80%"
+description = "terminal"
+
 # prefix+f: フォーカス中のペインの cwd で superfile を popup で開き、選んだファイルを同じタブのエージェントに `@path ` として送る
 [[keys.command]]
 key = "prefix+f"

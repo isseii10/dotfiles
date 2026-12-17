@@ -21,7 +21,7 @@
 
 ## gh
 
-- gh 本体・`config.yml`・拡張は `gh/default.nix` の `programs.gh` で管理する。拡張は `extensions` に nixpkgs のパッケージを足す（`~/.local/share/gh/extensions` を丸ごとリンクするので、`gh extension install` では足さない）。
+- gh 本体・`config.yml` は `gh/default.nix` の `programs.gh` で管理する。拡張は `gh/extensions/` に1つずつ置き、それぞれ `programs.gh.extensions` に nixpkgs のパッケージを足して `gh/default.nix` の `imports` に加える。設定ファイルを持つ拡張 (gh-dash) はディレクトリにして設定もそこに置く。`~/.local/share/gh/extensions` を丸ごとリンクするので、`gh extension install` では足さない。
 - `hosts.yml`（ログイン情報）は管理しない。端末ごとに `gh auth login` で作る。
 
 ## herdr

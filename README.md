@@ -43,7 +43,7 @@ cd ~/dotfiles
 | `zsh` / `starship` | シェルとプロンプト |
 | `ghostty` / `wezterm` / `terminfo` | ターミナル |
 | `herdr` | コーディングエージェント向けのターミナルマルチプレクサ |
-| `git` / `delta` / `lazygit` / `gh-dash` / `hunk` | Git まわり |
+| `git` / `delta` / `lazygit` / `gh` (拡張は `gh/extensions`) / `hunk` | Git まわり |
 | `superfile` | ファイルマネージャ |
 | `resterm` | HTTP クライアント |
 | [`kanata`](kanata/README.md) | キーボードのリマップ (Neo Ergo と MacBook 本体)。VIA・Karabiner との分担と入れ方はリンク先 |

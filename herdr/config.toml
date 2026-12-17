@@ -122,7 +122,7 @@ description = "lazygit"
 [[keys.command]]
 key = "prefix+shift+g"
 type = "popup"
-command = "PATH=\"$HOME/.nix-profile/bin:/opt/homebrew/bin:$PATH\" exec gh-dash"
+command = "PATH=\"$HOME/.nix-profile/bin:/opt/homebrew/bin:$PATH\" exec gh dash"
 width = "90%"
 height = "90%"
 description = "gh-dash"

@@ -23,7 +23,6 @@
     ./delta
     ./superfile
     ./gh
-    ./gh-dash
     ./pup
     ./resterm
     ./terminfo
@@ -81,7 +80,6 @@
       zoxide
 
       # Development tools
-      gh-dash # herdr の popup が gh-dash を直接呼ぶ。gh 本体と拡張は gh/default.nix
       grpcurl
       herdr
       hunk

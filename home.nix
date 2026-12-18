@@ -93,6 +93,7 @@
       # Kubernetes / Cloud
       awscli2
       ssm-session-manager-plugin # aws ssm start-session（ポートフォワード）に必要
+      kubectl
       kubectx
       kustomize
 

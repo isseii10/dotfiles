@@ -12,6 +12,15 @@
   # (ghostty はタイトルバーを消しているのでマウスで掴む場所がない)。反映にはログインし直しが必要
   system.defaults.NSGlobalDomain.NSWindowShouldDragOnGesture = true;
 
+  # キーリピートとポインタの速さ。どれも設定画面の最大 (最速・最短)。反映にはログインし直しが要ることがある
+  system.defaults.NSGlobalDomain = {
+    KeyRepeat = 2; # 30ms
+    InitialKeyRepeat = 15; # 225ms
+    "com.apple.trackpad.scaling" = 3.0;
+  };
+  system.defaults.".GlobalPreferences"."com.apple.mouse.scaling" = 3.0;
+  system.defaults.CustomUserPreferences.NSGlobalDomain."com.apple.scrollwheel.scaling" = 1.7;
+
   # /etc/zshrc で compinit / promptinit を実行しない。
   # 補完は plugins.zsh で fpath を整えてから compinit するため、二重実行になると
   # fpath の差で毎回 .zcompdump が再生成され起動が遅くなる。プロンプトは starship を使う。

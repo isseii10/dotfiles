@@ -74,6 +74,12 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   export PATH="$PATH:/Applications/WezTerm.app/Contents/MacOS"
 fi
 
+# Docker Desktop の CLI（docker・docker-compose など）
+# User モードの Docker Desktop は CLI を ~/.docker/bin に置き、PATH は rc に書き足そうとするので、ここで通す
+if [ -d "$HOME/.docker/bin" ]; then
+  export PATH="$PATH:$HOME/.docker/bin"
+fi
+
 # Android SDK ツール
 export PATH="$PATH:$ANDROID_HOME/platform-tools"
 export PATH="$PATH:$ANDROID_HOME/emulator"

@@ -57,9 +57,6 @@ in
   # ここに書いていない項目は macOS の既定に戻る (設定画面で変えても適用のたびに消える)。
   # システムのショートカットはアプリの全体ショートカットより先に効くので、ランチャーに ⌘Space を譲るには Spotlight を切る
   system.defaults.CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
-    "52" = disabledHotKey [ 100 2 1572864 ]; # ⌥⌘D: Dock を自動で隠すオン・オフ
-    "60" = disabledHotKey [ 32 49 1048576 ]; # ⌘Space: 前の入力ソースを選択
-    "61" = disabledHotKey [ 32 49 786432 ]; # ⌃⌥Space: 入力メニューの次のソースを選択
     "64" = disabledHotKey [ 65535 49 1048576 ]; # ⌘Space: Spotlight 検索を表示
     "65" = disabledHotKey [ 65535 49 1572864 ]; # ⌥⌘Space: Finder の検索ウインドウを表示
   };

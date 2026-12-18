@@ -21,6 +21,19 @@
   system.defaults.".GlobalPreferences"."com.apple.mouse.scaling" = 3.0;
   system.defaults.CustomUserPreferences.NSGlobalDomain."com.apple.scrollwheel.scaling" = 1.7;
 
+  # Dock は自動で隠し、カーソルを乗せたアイコンを拡大する。適用のたびに Dock が再起動する
+  system.defaults.dock = {
+    autohide = true;
+    tilesize = 38;
+    magnification = true;
+    largesize = 64;
+  };
+
+  # メニューバーを自動で隠す。設定画面は controlcenter 側の AutoHideMenuBarOption にも書くので両方そろえる
+  system.defaults.NSGlobalDomain._HIHideMenuBar = true;
+  system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;
+  system.defaults.CustomUserPreferences.NSGlobalDomain.AppleMenuBarVisibleInFullscreen = true;
+
   # /etc/zshrc で compinit / promptinit を実行しない。
   # 補完は plugins.zsh で fpath を整えてから compinit するため、二重実行になると
   # fpath の差で毎回 .zcompdump が再生成され起動が遅くなる。プロンプトは starship を使う。

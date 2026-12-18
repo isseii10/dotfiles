@@ -1,5 +1,19 @@
-{ ... }:
+{ config, ... }:
 
+let
+  user = config.system.primaryUser;
+  asUser = ''launchctl asuser "$(id -u -- ${user})" sudo --user=${user} --'';
+
+  # symbolichotkeys の1項目を無効にする。CustomUserPreferences だと AppleSymbolicHotKeys 全体を
+  # 書き換えて、設定画面で変えたほかのショートカットが消えるので、-dict-add で1項目ずつ足す。
+  # parameters は macOS の既定値 (設定画面で有効に戻したときのキー)
+  disableHotKey = id: parameters: ''
+    ${asUser} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add ${toString id} \
+      '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array>${
+        builtins.concatStringsSep "" (map (p: "<integer>${toString p}</integer>") parameters)
+      }</array><key>type</key><string>standard</string></dict></dict>'
+  '';
+in
 {
   imports = [ ../../kanata/darwin.nix ];
 
@@ -38,6 +52,15 @@
   system.defaults.NSGlobalDomain._HIHideMenuBar = true;
   system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;
   system.defaults.CustomUserPreferences.NSGlobalDomain.AppleMenuBarVisibleInFullscreen = true;
+
+  # Spotlight のショートカットを無効にする (64: ⌘Space で検索、65: ⌥⌘Space で Finder の検索)。
+  # システムのショートカットはアプリの全体ショートカットより先に効くので、ランチャーに ⌘Space を譲るにはこちらを切る。
+  # activateSettings -u でログインし直さずに反映する
+  system.activationScripts.postActivation.text = ''
+    ${disableHotKey 64 [ 65535 49 1048576 ]}
+    ${disableHotKey 65 [ 65535 49 1572864 ]}
+    ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
 
   # /etc/zshrc で compinit / promptinit を実行しない。
   # 補完は plugins.zsh で fpath を整えてから compinit するため、二重実行になると

@@ -21,6 +21,11 @@
   system.defaults.".GlobalPreferences"."com.apple.mouse.scaling" = 3.0;
   system.defaults.CustomUserPreferences.NSGlobalDomain."com.apple.scrollwheel.scaling" = 1.7;
 
+  # トラックパッドをタップでクリックする。内蔵と Bluetooth の両方のトラックパッドに書かれる。
+  # tapBehavior はログイン画面など、ユーザー設定を読む前の場面向け
+  system.defaults.trackpad.Clicking = true;
+  system.defaults.NSGlobalDomain."com.apple.mouse.tapBehavior" = 1;
+
   # Dock は自動で隠し、カーソルを乗せたアイコンを拡大する。適用のたびに Dock が再起動する
   system.defaults.dock = {
     autohide = true;

@@ -4,15 +4,15 @@ let
   user = config.system.primaryUser;
   asUser = ''launchctl asuser "$(id -u -- ${user})" sudo --user=${user} --'';
 
-  # symbolichotkeys の1項目を無効にする。CustomUserPreferences だと AppleSymbolicHotKeys 全体を
-  # 書き換えて、設定画面で変えたほかのショートカットが消えるので、-dict-add で1項目ずつ足す。
-  # parameters は macOS の既定値 (設定画面で有効に戻したときのキー)
-  disableHotKey = id: parameters: ''
-    ${asUser} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add ${toString id} \
-      '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array>${
-        builtins.concatStringsSep "" (map (p: "<integer>${toString p}</integer>") parameters)
-      }</array><key>type</key><string>standard</string></dict></dict>'
-  '';
+  # symbolichotkeys の無効にした1項目。parameters は [文字コード キーコード 修飾キー] で、
+  # 設定画面で有効に戻したときに使われるキー
+  disabledHotKey = parameters: {
+    enabled = false;
+    value = {
+      inherit parameters;
+      type = "standard";
+    };
+  };
 in
 {
   imports = [ ../../kanata/darwin.nix ];
@@ -53,12 +53,19 @@ in
   system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;
   system.defaults.CustomUserPreferences.NSGlobalDomain.AppleMenuBarVisibleInFullscreen = true;
 
-  # Spotlight のショートカットを無効にする (64: ⌘Space で検索、65: ⌥⌘Space で Finder の検索)。
-  # システムのショートカットはアプリの全体ショートカットより先に効くので、ランチャーに ⌘Space を譲るにはこちらを切る。
-  # activateSettings -u でログインし直さずに反映する
+  # 無効にするシステムのショートカット。AppleSymbolicHotKeys は丸ごと書き換わるので、
+  # ここに書いていない項目は macOS の既定に戻る (設定画面で変えても適用のたびに消える)。
+  # システムのショートカットはアプリの全体ショートカットより先に効くので、ランチャーに ⌘Space を譲るには Spotlight を切る
+  system.defaults.CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+    "52" = disabledHotKey [ 100 2 1572864 ]; # ⌥⌘D: Dock を自動で隠すオン・オフ
+    "60" = disabledHotKey [ 32 49 1048576 ]; # ⌘Space: 前の入力ソースを選択
+    "61" = disabledHotKey [ 32 49 786432 ]; # ⌃⌥Space: 入力メニューの次のソースを選択
+    "64" = disabledHotKey [ 65535 49 1048576 ]; # ⌘Space: Spotlight 検索を表示
+    "65" = disabledHotKey [ 65535 49 1572864 ]; # ⌥⌘Space: Finder の検索ウインドウを表示
+  };
+
+  # ショートカットの変更をログインし直さずに反映する
   system.activationScripts.postActivation.text = ''
-    ${disableHotKey 64 [ 65535 49 1048576 ]}
-    ${disableHotKey 65 [ 65535 49 1572864 ]}
     ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 

@@ -135,8 +135,8 @@ description = "gh-dash"
 key = "ctrl+backslash"
 type = "popup"
 command = "$HOME/.config/herdr/scripts/popup-terminal.sh"
-width = "80%"
-height = "80%"
+width = "90%"
+height = "90%"
 description = "terminal"
 
 # prefix+f: フォーカス中のペインの cwd で superfile を popup で開き、選んだファイルを同じタブのエージェントに `@path ` として送る

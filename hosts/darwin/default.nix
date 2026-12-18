@@ -29,9 +29,9 @@
   # Dock は自動で隠し、カーソルを乗せたアイコンを拡大する。適用のたびに Dock が再起動する
   system.defaults.dock = {
     autohide = true;
-    tilesize = 38;
+    tilesize = 35;
     magnification = true;
-    largesize = 64;
+    largesize = 65;
   };
 
   # メニューバーを自動で隠す。設定画面は controlcenter 側の AutoHideMenuBarOption にも書くので両方そろえる

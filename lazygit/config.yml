@@ -8,8 +8,7 @@ git:
       # command: delta --dark --paging=never --features=collared-torogon
       # command: delta --dark --paging=never --features=calochortus-lyallii
 os:
-  edit: |-
-    [ -z "$NVIM" ] && nvim {{filename}} || { nvim --server "$NVIM" --remote-expr "luaeval('SwitchFromLazygit()')" && nvim --server "$NVIM" --remote {{filename}}; }
-  editAtLine: |-
-    [ -z "$NVIM" ] && nvim +{{line}} {{filename}} || { nvim --server "$NVIM" --remote-expr "luaeval('SwitchFromLazygit()')" && nvim --server "$NVIM" --remote +{{line}} {{filename}}; }
+  # 開き先の振り分けは edit.sh (nvim の中 / herdr の popup / それ以外)
+  edit: ~/.config/lazygit/edit.sh {{filename}}
+  editAtLine: ~/.config/lazygit/edit.sh {{filename}} {{line}}
 promptToReturnFromSubprocess: false

@@ -48,6 +48,24 @@ in
     largesize = 65;
   };
 
+  # Finder は拡張子と隠しファイルを常に見せ、リスト表示にする。検索は今のフォルダから。
+  # 適用のたびに Finder が再起動する
+  system.defaults.finder = {
+    AppleShowAllExtensions = true;
+    AppleShowAllFiles = true;
+    ShowPathbar = true;
+    ShowStatusBar = true;
+    FXPreferredViewStyle = "Nlsv";
+    FXDefaultSearchScope = "SCcf";
+    FXEnableExtensionChangeWarning = false;
+    _FXShowPosixPathInTitle = true;
+  };
+  # ネットワークドライブと USB に .DS_Store を作らない
+  system.defaults.CustomUserPreferences."com.apple.desktopservices" = {
+    DSDontWriteNetworkStores = true;
+    DSDontWriteUSBStores = true;
+  };
+
   # メニューバーを自動で隠す。設定画面は controlcenter 側の AutoHideMenuBarOption にも書くので両方そろえる
   system.defaults.NSGlobalDomain._HIHideMenuBar = true;
   system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;

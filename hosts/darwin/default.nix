@@ -3,6 +3,7 @@
 let
   user = config.system.primaryUser;
   asUser = ''launchctl asuser "$(id -u -- ${user})" sudo --user=${user} --'';
+  screenshotDir = "/Users/${user}/Pictures/Screenshots";
 
   # symbolichotkeys の無効にした1項目。parameters は [文字コード キーコード 修飾キー] で、
   # 設定画面で有効に戻したときに使われるキー
@@ -66,6 +67,10 @@ in
     DSDontWriteUSBStores = true;
   };
 
+  # スクリーンショットをデスクトップではなく専用のフォルダに保存する。
+  # フォルダが無いと保存先が既定に戻るので、適用時に作る (postActivation)
+  system.defaults.screencapture.location = screenshotDir;
+
   # メニューバーを自動で隠す。設定画面は controlcenter 側の AutoHideMenuBarOption にも書くので両方そろえる
   system.defaults.NSGlobalDomain._HIHideMenuBar = true;
   system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;
@@ -79,8 +84,9 @@ in
     "65" = disabledHotKey [ 65535 49 1572864 ]; # ⌥⌘Space: Finder の検索ウインドウを表示
   };
 
-  # ショートカットの変更をログインし直さずに反映する
+  # スクリーンショットの保存先を作り、ショートカットの変更をログインし直さずに反映する
   system.activationScripts.postActivation.text = ''
+    ${asUser} mkdir -p ${screenshotDir}
     ${asUser} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 

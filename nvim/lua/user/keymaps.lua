@@ -58,14 +58,17 @@ keymap("n", "A", function()
 end, { expr = true, silent = true, noremap = true })
 
 keymap("n", "<leader>q", function()
-  -- dbeeを終了
-  local ok, dbee = pcall(require, "dbee")
-  if ok and dbee then
-    dbee.close()
+  -- dbeeを終了 (requireすると読み込まれてしまうので、使っているときだけ)
+  if package.loaded.dbee then
+    require("dbee").close()
   end
-  vim.cmd "q!"
-end, { silent = true, desc = "Quit" })
-keymap("n", "<leader>w", "<cmd>w!<CR>", { silent = true, desc = "Save" })
+  -- 変更は保存して閉じる。保存できないとき (名前がない、読み取り専用など) だけ、どうするか聞く
+  if vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= "" then
+    pcall(vim.cmd.update)
+  end
+  vim.cmd "confirm q"
+end, { silent = true, desc = "Save and quit" })
+keymap("n", "<leader>w", "<cmd>w<CR>", { silent = true, desc = "Save" })
 keymap("n", "<leader>h", "<cmd>nohlsearch<CR>", { silent = true, desc = "No hlsearch" })
 keymap("n", "<leader>\\", "<cmd>vsplit<CR>", { silent = true, desc = "Split Vertical" })
 keymap("n", "<leader>-", "<cmd>split<CR>", { silent = true, desc = "Split Horizontal" })

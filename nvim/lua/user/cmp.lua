@@ -7,10 +7,6 @@ local M = {
       event = "InsertEnter",
     },
     {
-      "hrsh7th/cmp-emoji",
-      event = "InsertEnter",
-    },
-    {
       "hrsh7th/cmp-buffer",
       event = "InsertEnter",
     },
@@ -45,7 +41,6 @@ function M.config()
   local luasnip = require "luasnip"
   -- require "user.luasnip" -- load user defined snipet
   -- require("luasnip/loaders/from_vscode").lazy_load()
-  vim.api.nvim_set_hl(0, "CmpItemKindEmoji", { fg = "#FDE030" })
 
   local icons = require "user.icons"
 
@@ -133,13 +128,7 @@ function M.config()
           buffer = "buf",
           path = "path",
           ["cmp-dbee"] = "dbee",
-          emoji = "",
         })[entry.source.name]
-
-        if entry.source.name == "emoji" then
-          vim_item.kind = icons.misc.Smiley
-          vim_item.kind_hl_group = "CmpItemKindEmoji"
-        end
 
         return vim_item
       end,
@@ -151,7 +140,6 @@ function M.config()
       { name = "cmp-dbee", group_index = 1 }, -- 登録は extras/nvim-dbee.lua
       { name = "buffer", group_index = 2 },
       { name = "path", group_index = 2 },
-      { name = "emoji", group_index = 3 },
     },
     confirm_opts = {
       behavior = cmp.ConfirmBehavior.Replace,

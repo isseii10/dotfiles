@@ -188,33 +188,14 @@ function M.config()
     end
   end
 
-  require("which-key").add {
-    {
-      "<leader>on",
-      "<cmd>Obsidian new<cr>",
-      desc = "new note",
-    },
-    {
-      "<leader>ot",
-      "<cmd>Obsidian tags<cr>",
-      desc = "tags",
-    },
-    {
-      "<leader>ob",
-      "<cmd>Obsidian backlinks<CR>",
-      desc = "backlinks",
-    },
-    {
-      "<leader>od",
-      "<cmd>Obsidian today<cr>",
-      desc = "today's daily notes",
-    },
-    {
-      "<leader>op",
-      "<cmd>Obsidian paste_img<cr>",
-      desc = "past image from clipboard",
-    },
-  }
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
+  end
+  map("<leader>on", "<cmd>Obsidian new<cr>", "new note")
+  map("<leader>ot", "<cmd>Obsidian tags<cr>", "tags")
+  map("<leader>ob", "<cmd>Obsidian backlinks<CR>", "backlinks")
+  map("<leader>od", "<cmd>Obsidian today<cr>", "today's daily notes")
+  map("<leader>op", "<cmd>Obsidian paste_img<cr>", "past image from clipboard")
 end
 
 return M

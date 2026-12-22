@@ -6,11 +6,11 @@ local M = {
 }
 
 function M.config()
-  local wk = require "which-key"
-  wk.add {
-    { "<leader>gy", "<cmd>GitLink!<cr>", desc = "Git link" },
-    { "<leader>gY", "<cmd>GitLink! blame<cr>", desc = "Git link blame" },
-  }
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
+  end
+  map("<leader>gy", "<cmd>GitLink!<cr>", "Git link")
+  map("<leader>gY", "<cmd>GitLink! blame<cr>", "Git link blame")
 
   require("gitlinker").setup {
     message = true,

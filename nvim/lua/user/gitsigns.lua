@@ -6,18 +6,18 @@ local M = {
 M.config = function()
   local icons = require "user.icons"
 
-  local wk = require "which-key"
-  wk.add {
-    { "<leader>gj", function() require("gitsigns").nav_hunk "next" end, desc = "Next Hunk" },
-    { "<leader>gk", function() require("gitsigns").nav_hunk "prev" end, desc = "Prev Hunk" },
-    { "<leader>gp", require("gitsigns").preview_hunk, desc = "Preview Hunk" },
-    { "<leader>gr", require("gitsigns").reset_hunk, desc = "Reset Hunk" },
-    { "<leader>gb", require("gitsigns").blame_line, desc = "Blame" },
-    { "<leader>gR", require("gitsigns").reset_buffer, desc = "Reset Buffer" },
-    -- stage 済みの hunk で押すと unstage になる (undo_stage_hunk は deprecated)
-    { "<leader>gs", require("gitsigns").stage_hunk, desc = "Stage / Unstage Hunk" },
-    { "<leader>gd", "<cmd>Gitsigns diffthis HEAD<cr>", desc = "Git Diff" },
-  }
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
+  end
+  map("<leader>gj", function() require("gitsigns").nav_hunk "next" end, "Next Hunk")
+  map("<leader>gk", function() require("gitsigns").nav_hunk "prev" end, "Prev Hunk")
+  map("<leader>gp", require("gitsigns").preview_hunk, "Preview Hunk")
+  map("<leader>gr", require("gitsigns").reset_hunk, "Reset Hunk")
+  map("<leader>gb", require("gitsigns").blame_line, "Blame")
+  map("<leader>gR", require("gitsigns").reset_buffer, "Reset Buffer")
+  -- stage 済みの hunk で押すと unstage になる (undo_stage_hunk は deprecated)
+  map("<leader>gs", require("gitsigns").stage_hunk, "Stage / Unstage Hunk")
+  map("<leader>gd", "<cmd>Gitsigns diffthis HEAD<cr>", "Git Diff")
 
   require("gitsigns").setup {
     signs = {

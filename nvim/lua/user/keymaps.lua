@@ -57,6 +57,19 @@ keymap("n", "A", function()
   end
 end, { expr = true, silent = true, noremap = true })
 
+keymap("n", "<leader>q", function()
+  -- dbeeを終了
+  local ok, dbee = pcall(require, "dbee")
+  if ok and dbee then
+    dbee.close()
+  end
+  vim.cmd "q!"
+end, { silent = true, desc = "Quit" })
+keymap("n", "<leader>w", "<cmd>w!<CR>", { silent = true, desc = "Save" })
+keymap("n", "<leader>h", "<cmd>nohlsearch<CR>", { silent = true, desc = "No hlsearch" })
+keymap("n", "<leader>\\", "<cmd>vsplit<CR>", { silent = true, desc = "Split Vertical" })
+keymap("n", "<leader>-", "<cmd>split<CR>", { silent = true, desc = "Split Horizontal" })
+
 -- コメントのトグル (Neovim 標準の gc を使う)
 keymap("n", "<leader>/", "gcc", { remap = true, desc = "Comment" })
 keymap("x", "<leader>/", "gc", { remap = true, desc = "Comment" })

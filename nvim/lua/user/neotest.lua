@@ -23,51 +23,27 @@ local M = {
 }
 
 function M.config()
-  local wk = require "which-key"
-  wk.add {
-    {
-      "<leader>td",
-      function()
-        require("neotest").run.run { suite = false, strategy = "dap" }
-      end,
-      desc = "Debug nearest Test",
-    },
-    {
-      "<leader>tt",
-      function()
-        require("neotest").run.run()
-      end,
-      desc = "Test Nearest",
-    },
-    {
-      "<leader>tf",
-      function()
-        require("neotest").run.run(vim.fn.expand "%")
-      end,
-      desc = "Test File",
-    },
-    {
-      "<leader>ts",
-      function()
-        require("neotest").summary.toggle()
-      end,
-      desc = "Toggle Test Summary",
-    },
-    {
-      "<leader>ta",
-      function()
-        require("neotest").run.attach()
-      end,
-      desc = "Attach Test",
-    },
-    {
-      "<leader>to",
-      function()
-        require("neotest").output.open { enter = true, auto_close = true, last_run = true }
-      end,
-      desc = "Test Output",
-    },
-  }
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
+  end
+  map("<leader>td", function()
+    require("neotest").run.run { suite = false, strategy = "dap" }
+  end, "Debug nearest Test")
+  map("<leader>tt", function()
+    require("neotest").run.run()
+  end, "Test Nearest")
+  map("<leader>tf", function()
+    require("neotest").run.run(vim.fn.expand "%")
+  end, "Test File")
+  map("<leader>ts", function()
+    require("neotest").summary.toggle()
+  end, "Toggle Test Summary")
+  map("<leader>ta", function()
+    require("neotest").run.attach()
+  end, "Attach Test")
+  map("<leader>to", function()
+    require("neotest").output.open { enter = true, auto_close = true, last_run = true }
+  end, "Test Output")
 
   ---@diagnostic disable: missing-fields
   local neotest = require "neotest"

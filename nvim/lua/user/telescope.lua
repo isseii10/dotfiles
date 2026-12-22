@@ -40,57 +40,38 @@ local M = {
 function M.config()
   vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
 
-  local wk = require "which-key"
-  wk.add {
-    {
-      "<leader>bb",
-      "<cmd>Telescope buffers previewer=false<cr>",
-      desc = "Find buffers",
-    },
-    {
-      "<leader>fb",
-      "<cmd>Telescope current_buffer_fuzzy_find<CR>",
-      desc = "current buffer",
-    },
-    {
-      "<leader>fc",
-      "<cmd>Telescope colorscheme<cr>",
-      desc = "Colorscheme",
-    },
-    -- {
-    --   "<leader>ff",
-    --   "<cmd>Telescope find_files<cr>",
-    --   desc = "Find files",
-    -- },
-    {
-      "<leader>ff",
-      "<cmd>Telescope smart_open cwd_only=true theme=dropdown prompt_title=Find\\ Files<cr>",
-      desc = "Find Files (Smart Open)",
-    },
-    { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep" },
-    { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help" },
-    { "<leader>fl", "<cmd>Telescope resume<cr>", desc = "Last Search" },
-    { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent File" },
-    { "<leader>fk", "<cmd>Telescope keymaps<cr>", desc = "Key Maps" },
-    {
-      "<space>fj",
-      function()
-        local jumplist = vim.fn.getjumplist()
-        require("telescope.builtin").jumplist {
-          on_complete = {
-            function(self)
-              -- select current
-              local n = #jumplist[1]
-              if n ~= jumplist[2] then
-                self:move_selection(jumplist[2] - #jumplist[1] + 1)
-              end
-            end,
-          },
-        }
-      end,
-      desc = "Jumplists",
-    },
-  }
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
+  end
+  map("<leader>bb", "<cmd>Telescope buffers previewer=false<cr>", "Find buffers")
+  map("<leader>fb", "<cmd>Telescope current_buffer_fuzzy_find<CR>", "current buffer")
+  map("<leader>fc", "<cmd>Telescope colorscheme<cr>", "Colorscheme")
+  -- map("<leader>ff", "<cmd>Telescope find_files<cr>", "Find files")
+  map(
+    "<leader>ff",
+    "<cmd>Telescope smart_open cwd_only=true theme=dropdown prompt_title=Find\\ Files<cr>",
+    "Find Files (Smart Open)"
+  )
+  map("<leader>fg", "<cmd>Telescope live_grep<cr>", "Live Grep")
+  map("<leader>fh", "<cmd>Telescope help_tags<cr>", "Help")
+  map("<leader>fl", "<cmd>Telescope resume<cr>", "Last Search")
+  map("<leader>fr", "<cmd>Telescope oldfiles<cr>", "Recent File")
+  map("<leader>fk", "<cmd>Telescope keymaps<cr>", "Key Maps")
+  map("<space>fj", function()
+    local jumplist = vim.fn.getjumplist()
+    require("telescope.builtin").jumplist {
+      on_complete = {
+        function(self)
+          -- select current
+          local n = #jumplist[1]
+          if n ~= jumplist[2] then
+            self:move_selection(jumplist[2] - #jumplist[1] + 1)
+          end
+        end,
+      },
+    }
+  end, "Jumplists")
+
   local icons = require "user.icons"
   local actions = require "telescope.actions"
   local keymap = {

@@ -5,22 +5,7 @@ local M = {
 
 function M.config()
   local spec = {
-    {
-      "<leader>q",
-      function()
-        -- dbeeを終了
-        local ok, dbee = pcall(require, "dbee")
-        if ok and dbee then
-          dbee.close()
-        end
-        vim.cmd "q!"
-      end,
-      desc = "Quit",
-    },
-    { "<leader>w", "<cmd>w!<CR>", desc = "Save" },
-    { "<leader>h", "<cmd>nohlsearch<CR>", desc = "No hlsearch" },
-    { "<leader>\\", "<cmd>vsplit<CR>", desc = "Split Vertical" },
-    { "<leader>-", "<cmd>split<CR>", desc = "Split Horizontal" },
+    -- グループ名だけを書く。キーマップは vim.keymap.set で登録する (desc は which-key が拾う)
     { "<leader>b", group = "Buffers" },
     { "<leader>d", group = "Debug" },
     { "<leader>f", group = "Find" },

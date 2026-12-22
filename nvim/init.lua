@@ -39,7 +39,6 @@ register "user.telescope"
 register "user.snacks"
 register "user.todo-comments"
 register "user.treesitter"
-register "user.trouble"
 register "user.ts-autotag"
 register "user.whichkey"
 

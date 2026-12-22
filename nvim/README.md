@@ -55,7 +55,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [rcarriga/nvim-dap-ui](https://dotfyle.com/plugins/rcarriga/nvim-dap-ui)
 ### diagnostics
 
-+ [folke/trouble.nvim](https://dotfyle.com/plugins/folke/trouble.nvim)
 ### editing-support
 
 + [Wansmer/treesj](https://dotfyle.com/plugins/Wansmer/treesj)

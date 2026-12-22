@@ -15,7 +15,7 @@ function M.config()
     { "<leader>o", group = "Obsidian" },
     { "<leader>p", group = "Plugins" },
     { "<leader>t", group = "Test" },
-    { "<leader>x", group = "Trouble" },
+    { "<leader>x", group = "Diagnostics / Lists" },
   }
 
   local which_key = require "which-key"

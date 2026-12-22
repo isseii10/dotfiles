@@ -105,3 +105,36 @@ local default_diagnostic_config = {
   },
 }
 vim.diagnostic.config(default_diagnostic_config)
+
+-- diagnosticsとquickfix / location listの一覧をトグルする
+local function toggle_list(is_open, open, close)
+  return function()
+    if is_open() then
+      vim.cmd(close)
+    else
+      open()
+    end
+  end
+end
+
+local function qf_open()
+  return vim.fn.getqflist({ winid = 0 }).winid ~= 0
+end
+
+local function loc_open()
+  return vim.fn.getloclist(0, { winid = 0 }).winid ~= 0
+end
+
+local function open_loclist()
+  if vim.fn.getloclist(0, { size = 0 }).size == 0 then
+    vim.notify("location list is empty", vim.log.levels.INFO)
+    return
+  end
+  vim.cmd "lopen"
+end
+
+local keymap = vim.keymap.set
+keymap("n", "<leader>xX", toggle_list(qf_open, vim.diagnostic.setqflist, "cclose"), { desc = "Diagnostics" })
+keymap("n", "<leader>xx", toggle_list(loc_open, vim.diagnostic.setloclist, "lclose"), { desc = "Buffer Diagnostics" })
+keymap("n", "<leader>xL", toggle_list(loc_open, open_loclist, "lclose"), { desc = "Location List" })
+keymap("n", "<leader>xQ", toggle_list(qf_open, vim.cmd.copen, "cclose"), { desc = "Quickfix List" })

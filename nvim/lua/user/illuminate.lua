@@ -11,7 +11,6 @@ function M.config()
       "qf",
       "alpha",
       "lazy",
-      "Trouble",
       "netrw",
       "snacks_terminal",
       "DressingSelect",

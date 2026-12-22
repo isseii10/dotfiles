@@ -11,7 +11,7 @@ require "user.fold"
 
 local register = require("user.plugin_registry").register
 
-register "user.colorschemes.onenord"
+register "user.onenord"
 
 register "user.autopairs"
 register "user.alpha"

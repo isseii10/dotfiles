@@ -26,7 +26,6 @@ local M = {
   keys = {
     "<leader>bb",
     "<leader>fb",
-    "<leader>fc",
     "<leader>ff",
     "<leader>fg",
     "<leader>fh",
@@ -45,7 +44,6 @@ function M.config()
   end
   map("<leader>bb", "<cmd>Telescope buffers previewer=false<cr>", "Find buffers")
   map("<leader>fb", "<cmd>Telescope current_buffer_fuzzy_find<CR>", "current buffer")
-  map("<leader>fc", "<cmd>Telescope colorscheme<cr>", "Colorscheme")
   -- map("<leader>ff", "<cmd>Telescope find_files<cr>", "Find files")
   map(
     "<leader>ff",
@@ -158,10 +156,6 @@ function M.config()
       planets = {
         show_pluto = true,
         show_moon = true,
-      },
-
-      colorscheme = {
-        enable_preview = true,
       },
 
       lsp_references = {

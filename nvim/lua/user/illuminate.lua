@@ -9,7 +9,7 @@ function M.config()
       "mason",
       "DressingInput",
       "qf",
-      "alpha",
+      "snacks_dashboard",
       "lazy",
       "netrw",
       "snacks_terminal",

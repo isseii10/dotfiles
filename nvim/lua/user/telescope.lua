@@ -23,6 +23,7 @@ local M = {
       },
     },
   },
+  cmd = "Telescope",
   keys = {
     "<leader>bb",
     "<leader>fb",

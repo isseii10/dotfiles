@@ -14,7 +14,6 @@ local register = require("user.plugin_registry").register
 register "user.onenord"
 
 register "user.autopairs"
-register "user.alpha"
 register "user.breadcrumbs"
 register "user.cmp"
 register "user.conform"

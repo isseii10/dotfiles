@@ -129,9 +129,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [mrjones2014/smart-splits.nvim](https://dotfyle.com/plugins/mrjones2014/smart-splits.nvim)
 + [ChmaraX/herdr-nvim](https://dotfyle.com/plugins/ChmaraX/herdr-nvim)
 + [nvim-zh/colorful-winsep.nvim](https://dotfyle.com/plugins/nvim-zh/colorful-winsep.nvim)
-### startup
-
-+ [goolord/alpha-nvim](https://dotfyle.com/plugins/goolord/alpha-nvim)
 ### statusline
 
 + [nvim-lualine/lualine.nvim](https://dotfyle.com/plugins/nvim-lualine/lualine.nvim)

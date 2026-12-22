@@ -2,6 +2,7 @@
 -- - image: markdown の画像と mermaid のコードブロックを、バッファ内に画像として表示する
 --   mermaid の変換は mmdc、画像の変換は magick を使う (どちらも home.nix で入れている)
 -- - terminal / lazygit: float のターミナルと lazygit
+-- - dashboard: 引数なしで起動したときの画面
 
 -- 埋め込み表示をバッファごとに on / off する。
 -- snacks には埋め込みを後から止める API がないので、vim.b.snacks_image_off が立っている間は
@@ -54,6 +55,25 @@ function SwitchFromLazygit()
   end
 end
 
+local icons = require "user.icons"
+
+local dashboard_header = [[
+ ▄▄    ▄ ▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄ ▄▄   ▄▄ ▄▄▄ ▄▄   ▄▄ 
+█  █  █ █       █       █  █ █  █   █  █▄█  █
+█   █▄█ █    ▄▄▄█   ▄   █  █▄█  █   █       █
+█       █   █▄▄▄█  █ █  █       █   █       █
+█  ▄    █    ▄▄▄█  █▄█  █       █   █       █
+█ █ █   █   █▄▄▄█       ██     ██   █ ██▄██ █
+█▄█  █▄▄█▄▄▄▄▄▄▄█▄▄▄▄▄▄▄█ █▄▄▄█ █▄▄▄█▄█   █▄█]]
+
+local function dashboard_footer()
+  local stats = require("lazy").stats()
+  return {
+    align = "center",
+    text = { { ("plugins: loaded %d total %d"):format(stats.loaded, stats.count), hl = "Number" } },
+  }
+end
+
 return {
   "folke/snacks.nvim",
   priority = 1000,
@@ -67,6 +87,32 @@ return {
   end,
   ---@type snacks.Config
   opts = {
+    dashboard = {
+      enabled = true,
+      width = 50,
+      row = 12, -- 既定は縦の中央。縦に長いウィンドウでロゴが下がりすぎるので固定する
+      sections = {
+        { align = "center", padding = 5, text = { { dashboard_header, hl = "Type" } } },
+        {
+          icon = icons.ui.FindFile,
+          key = "<leader>ff",
+          label = "<SPC>ff",
+          desc = "Find files",
+          action = ":Telescope smart_open cwd_only=true theme=dropdown prompt_title=Find\\ Files",
+          padding = 1,
+        },
+        {
+          icon = icons.ui.History,
+          key = "<leader>fr",
+          label = "<SPC>fr",
+          desc = "Recently opened files",
+          action = ":Telescope oldfiles",
+          padding = 1,
+        },
+        { icon = "󰅚", key = "<leader>q", label = "<SPC>q", desc = "Quit NVIM", action = ":qa", padding = 2 },
+        dashboard_footer,
+      },
+    },
     image = {
       enabled = true,
       doc = {

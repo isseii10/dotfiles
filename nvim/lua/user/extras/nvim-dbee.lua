@@ -1,9 +1,12 @@
 local M = {
   -- "kndndrj/nvim-dbee",
   "isseii10/nvim-dbee",
-  branch = "fix/popup-menu-improvements",
+  -- 本家への PR #238 (ポップアップの修正) に Neovim 0.13 対応を足したブランチ。本家に両方入ったら戻す
+  branch = "fix/nvim-0.13",
   dependencies = {
     "MunifTanjim/nui.nvim",
+    -- setup は dbee 本体を require するので、M.config の最後で呼ぶ
+    { "MattiasMTS/cmp-dbee", dependencies = { "hrsh7th/nvim-cmp" } },
   },
   build = function()
     -- Install tries to automatically detect the install method.
@@ -40,6 +43,8 @@ function M.config()
       },
     },
   }
+
+  require("cmp-dbee").setup {}
 end
 
 -- dbee起動時はbufferlineを非表示にする

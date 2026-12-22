@@ -37,22 +37,6 @@ local M = {
       "hrsh7th/cmp-nvim-lua",
       event = "InsertEnter",
     },
-    {
-      "MattiasMTS/cmp-dbee",
-      dependencies = {
-        { "kndndrj/nvim-dbee" },
-      },
-      ft = "sql", -- optional but good to have
-      opts = {
-        completion = {
-          keyword_length = 2,
-        },
-      },
-    },
-    {
-      "ray-x/cmp-treesitter",
-      event = "InsertEnter",
-    },
   },
 }
 
@@ -61,7 +45,6 @@ function M.config()
   local luasnip = require "luasnip"
   -- require "user.luasnip" -- load user defined snipet
   -- require("luasnip/loaders/from_vscode").lazy_load()
-  vim.api.nvim_set_hl(0, "CmpItemKindTabnine", { fg = "#CA42F0" })
   vim.api.nvim_set_hl(0, "CmpItemKindEmoji", { fg = "#FDE030" })
 
   local icons = require "user.icons"
@@ -83,7 +66,6 @@ function M.config()
     sorting = {
       priority_weight = 2,
       comparators = {
-        -- require("copilot_cmp.comparators").prioritize,
         -- Below is the default comparitor list and order for nvim-cmp
 
         cmp.config.compare.offset,
@@ -142,26 +124,21 @@ function M.config()
     formatting = {
       fields = { "kind", "abbr", "menu" },
       format = function(entry, vim_item)
-        vim_item.kind = icons.kind[vim_item.kind]
+        -- cmp-dbee は "table" や "columns" など独自の kind を返すので、アイコンがなければ文字のまま出す
+        vim_item.kind = icons.kind[vim_item.kind] or vim_item.kind
         vim_item.menu = ({
           nvim_lsp = "lsp",
           nvim_lua = "nvim_lua",
           luasnip = "snip",
           buffer = "buf",
           path = "path",
-          emoji = "",
           ["cmp-dbee"] = "dbee",
-          treesitter = "ts",
+          emoji = "",
         })[entry.source.name]
 
         if entry.source.name == "emoji" then
           vim_item.kind = icons.misc.Smiley
           vim_item.kind_hl_group = "CmpItemKindEmoji"
-        end
-
-        if entry.source.name == "cmp_tabnine" then
-          vim_item.kind = icons.misc.Robot
-          vim_item.kind_hl_group = "CmpItemKindTabnine"
         end
 
         return vim_item
@@ -171,12 +148,10 @@ function M.config()
       { name = "nvim_lsp", group_index = 1 },
       { name = "luasnip", group_index = 1 },
       { name = "nvim_lua", group_index = 1 },
-      { name = "treesitter", group_index = 2 },
+      { name = "cmp-dbee", group_index = 1 }, -- 登録は extras/nvim-dbee.lua
       { name = "buffer", group_index = 2 },
       { name = "path", group_index = 2 },
-      { name = "calc", group_index = 3 },
       { name = "emoji", group_index = 3 },
-      -- { name = "cmp-dbee" },
     },
     confirm_opts = {
       behavior = cmp.ConfirmBehavior.Replace,

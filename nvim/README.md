@@ -81,9 +81,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 + [linrongbin16/gitlinker.nvim](https://dotfyle.com/plugins/linrongbin16/gitlinker.nvim)
 + [lewis6991/gitsigns.nvim](https://dotfyle.com/plugins/lewis6991/gitsigns.nvim)
 + [akinsho/git-conflict.nvim](https://dotfyle.com/plugins/akinsho/git-conflict.nvim)
-### golang
-
-+ [ray-x/go.nvim](https://dotfyle.com/plugins/ray-x/go.nvim)
 ### icon
 
 + [nvim-tree/nvim-web-devicons](https://dotfyle.com/plugins/nvim-tree/nvim-web-devicons)
@@ -113,7 +110,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 ### nvim-dev
 
 + [nvim-lua/plenary.nvim](https://dotfyle.com/plugins/nvim-lua/plenary.nvim)
-+ [ray-x/guihua.lua](https://dotfyle.com/plugins/ray-x/guihua.lua)
 + [kkharji/sqlite.lua](https://dotfyle.com/plugins/kkharji/sqlite.lua)
 + [MunifTanjim/nui.nvim](https://dotfyle.com/plugins/MunifTanjim/nui.nvim)
 ### plugin-manager

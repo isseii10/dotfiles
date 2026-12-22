@@ -157,6 +157,9 @@ function M.config()
       completeopt = "menu,menuone,noinsert",
     },
   }
+  -- 関数やメソッドを確定したら () を付ける
+  cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
+
   cmp.setup.cmdline(":", {
     mapping = cmp.mapping.preset.cmdline(),
     sources = cmp.config.sources {

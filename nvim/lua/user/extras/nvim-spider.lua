@@ -19,7 +19,4 @@ local M = {
   },
 }
 
--- a bgaeoprigjaeogn aegnoiaerng
-
 return M
-

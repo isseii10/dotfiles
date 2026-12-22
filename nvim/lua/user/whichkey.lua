@@ -10,10 +10,9 @@ function M.config()
     { "<leader>d", group = "Debug" },
     { "<leader>f", group = "Find" },
     { "<leader>g", group = "Git" },
-    { "gs", group = "Surround" },
+    { "s", group = "Surround" },
     { "<leader>l", group = "LSP" },
     { "<leader>o", group = "Obsidian" },
-    { "<leader>p", group = "Plugins" },
     { "<leader>t", group = "Test" },
     { "<leader>x", group = "Diagnostics / Lists" },
   }
@@ -49,8 +48,7 @@ function M.config()
     show_help = false,
     show_keys = false,
     disable = {
-      buftypes = {},
-      filetypes = { "TelescopePrompt" },
+      ft = { "TelescopePrompt" },
     },
   }
   -- which_key.setup({

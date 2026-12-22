@@ -141,10 +141,6 @@ function M.config()
       { name = "buffer", group_index = 2 },
       { name = "path", group_index = 2 },
     },
-    confirm_opts = {
-      behavior = cmp.ConfirmBehavior.Replace,
-      select = false,
-    },
     window = {
       completion = {
         border = "rounded",

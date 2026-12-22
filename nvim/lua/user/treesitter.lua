@@ -40,6 +40,9 @@ function M.config()
     "mermaid",
     "http",
     "java",
+    "json",
+    "css",
+    "html",
   }
   require("nvim-treesitter").install(parsers)
 
@@ -75,6 +78,10 @@ function M.config()
       "mermaid",
       "http",
       "java",
+      "json",
+      "jsonc",
+      "css",
+      "html",
     },
     callback = function()
       -- syntax highlighting, provided by Neovim

@@ -5,8 +5,8 @@ return {
   config = function()
     -- 共通スニペット
     require("luasnip.loaders.from_vscode").lazy_load() -- load from frendly-snippets
-    require("luasnip.loaders.from_lua").lazy_load {
-      paths = vim.fn.stdpath "config" .. "/lua/user/snippets",
+    require("luasnip.loaders.from_vscode").lazy_load {
+      paths = { vim.fn.stdpath "config" .. "/lua/user/snippets" },
     }
 
     -- プロジェクト固有スニペット(vscode形式)

@@ -14,7 +14,6 @@ local M = {
     --    "curl", "wget", "bitsadmin", "go"
     require("dbee").install()
   end,
-  filetypes = { "sql" },
   cmd = "Dbee",
 }
 
@@ -46,13 +45,5 @@ function M.config()
 
   require("cmp-dbee").setup {}
 end
-
--- dbee起動時はbufferlineを非表示にする
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "dbee",
-  callback = function()
-    vim.cmd "setlocal showtabline=0" -- タブラインを非表示
-  end,
-})
 
 return M

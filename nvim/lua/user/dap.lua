@@ -6,30 +6,28 @@ local M = {
     -- languages
     "leoluz/nvim-dap-go",
   },
-  event = "BufRead",
+  cmd = { "DapContinue", "DapToggleBreakpoint", "DapTerminate" },
+  keys = {
+    { "<leader>du", "<cmd>lua require'dapui'.toggle()<CR>", desc = "UI toggle" },
+    { "<leader>dc", "<cmd>lua require'dap'.continue()<CR>", desc = "continue" },
+    { "<leader>dt", "<cmd>lua require'dap'.terminate()<CR>", desc = "terminate" },
+    { "<leader>di", "<cmd>lua require'dap'.step_into()<CR>", desc = "step into" },
+    { "<leader>do", "<cmd>lua require'dap'.step_out()<CR>", desc = "step out" },
+    { "<leader>dn", "<cmd>lua require'dap'.step_over()<CR>", desc = "step over (goto next line)" },
+    { "<leader>db", "<cmd>lua require'dap'.toggle_breakpoint()<CR>", desc = "toggle breakpoint" },
+    {
+      "<leader>dl",
+      "<cmd>lua require'dap'.set_breakpoint(nil, nil, vim.fn.input('Enter log message: '))<CR>",
+      desc = "toggle logpoint",
+    },
+    { "<leader>dB", "<cmd>lua require'dap'.clear_breakpoints()<CR>", desc = "clear all breakpoint" },
+  },
 }
 
 function M.config()
   require("dapui").setup()
   require("nvim-dap-virtual-text").setup {}
   require("dap-go").setup {}
-
-  local function map(lhs, rhs, desc)
-    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
-  end
-  map("<leader>du", "<cmd>lua require'dapui'.toggle()<CR>", "UI toggle")
-  map("<leader>dc", "<cmd>lua require'dap'.continue()<CR>", "continue")
-  map("<leader>dt", "<cmd>lua require'dap'.terminate()<CR>", "terminate")
-  map("<leader>di", "<cmd>lua require'dap'.step_into()<CR>", "step into")
-  map("<leader>do", "<cmd>lua require'dap'.step_out()<CR>", "step out")
-  map("<leader>dn", "<cmd>lua require'dap'.step_over()<CR>", "step over (goto next line)")
-  map("<leader>db", "<cmd>lua require'dap'.toggle_breakpoint()<CR>", "toggle breakpoint")
-  map(
-    "<leader>dl",
-    "<cmd>lua require'dap'.set_breakpoint(nil, nil, vim.fn.input('Enter log message: '))<CR>",
-    "toggle logpoint"
-  )
-  map("<leader>dB", "<cmd>lua require'dap'.clear_breakpoints()<CR>", "clear all breakpoint")
 
   local dap = require "dap"
   local dapui = require "dapui"

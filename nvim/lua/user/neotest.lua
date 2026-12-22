@@ -13,37 +13,56 @@ local M = {
     },
     "marilari88/neotest-vitest", -- js/ts
     "nvim-neotest/neotest-python",
-    "nvim-neotest/neotest-plenary",
-    "rouge8/neotest-rust",
     "lawrence-laz/neotest-zig",
-    "rcasia/neotest-bash",
   },
-  event = "BufRead",
+  cmd = "Neotest",
+  keys = {
+    {
+      "<leader>td",
+      function()
+        require("neotest").run.run { suite = false, strategy = "dap" }
+      end,
+      desc = "Debug nearest Test",
+    },
+    {
+      "<leader>tt",
+      function()
+        require("neotest").run.run()
+      end,
+      desc = "Test Nearest",
+    },
+    {
+      "<leader>tf",
+      function()
+        require("neotest").run.run(vim.fn.expand "%")
+      end,
+      desc = "Test File",
+    },
+    {
+      "<leader>ts",
+      function()
+        require("neotest").summary.toggle()
+      end,
+      desc = "Toggle Test Summary",
+    },
+    {
+      "<leader>ta",
+      function()
+        require("neotest").run.attach()
+      end,
+      desc = "Attach Test",
+    },
+    {
+      "<leader>to",
+      function()
+        require("neotest").output.open { enter = true, auto_close = true, last_run = true }
+      end,
+      desc = "Test Output",
+    },
+  },
 }
 
 function M.config()
-  local function map(lhs, rhs, desc)
-    vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
-  end
-  map("<leader>td", function()
-    require("neotest").run.run { suite = false, strategy = "dap" }
-  end, "Debug nearest Test")
-  map("<leader>tt", function()
-    require("neotest").run.run()
-  end, "Test Nearest")
-  map("<leader>tf", function()
-    require("neotest").run.run(vim.fn.expand "%")
-  end, "Test File")
-  map("<leader>ts", function()
-    require("neotest").summary.toggle()
-  end, "Toggle Test Summary")
-  map("<leader>ta", function()
-    require("neotest").run.attach()
-  end, "Attach Test")
-  map("<leader>to", function()
-    require("neotest").output.open { enter = true, auto_close = true, last_run = true }
-  end, "Test Output")
-
   ---@diagnostic disable: missing-fields
   local neotest = require "neotest"
   neotest.setup {

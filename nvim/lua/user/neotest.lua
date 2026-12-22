@@ -13,7 +13,6 @@ local M = {
     },
     "marilari88/neotest-vitest", -- js/ts
     "nvim-neotest/neotest-python",
-    "lawrence-laz/neotest-zig",
   },
   cmd = "Neotest",
   keys = {
@@ -71,7 +70,6 @@ function M.config()
         dap = { justMyCode = false },
       },
       require "neotest-vitest",
-      require "neotest-zig",
       require "neotest-golang" {
         go_test_args = {
           "-v",

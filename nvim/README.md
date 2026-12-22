@@ -27,7 +27,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 
 + [SmiteshP/nvim-navic](https://dotfyle.com/plugins/SmiteshP/nvim-navic)
 + [LunarVim/breadcrumbs.nvim](https://dotfyle.com/plugins/LunarVim/breadcrumbs.nvim)
-+ [luukvbaal/statuscol.nvim](https://dotfyle.com/plugins/luukvbaal/statuscol.nvim)
 ### color
 
 + [NvChad/nvim-colorizer.lua](https://dotfyle.com/plugins/NvChad/nvim-colorizer.lua)

@@ -1,11 +1,13 @@
--- 標準機能での折りたたみ。左端の折りたたみ列の見た目は user/extras/statuscol.lua
+-- 標準機能での折りたたみと、左端の列 (折りたたみ・サイン・行番号)
 local M = {}
 
 vim.o.foldcolumn = "1"
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldtext = "v:lua.require'user.fold'.foldtext()"
-vim.o.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:]]
+vim.o.fillchars = [[eob: ,fold: ,foldopen:,foldsep: ,foldclose:,foldinner: ]]
+-- 行番号は右寄せ。折り返した行と、行番号を出さないウィンドウでは空にする
+vim.o.statuscolumn = "%C %s%=%{v:virtnum != 0 || (!&nu && !&rnu) ? '' : &rnu && v:relnum ? v:relnum : v:lnum} "
 
 local function has_treesitter_folds(bufnr)
   local lang = vim.treesitter.language.get_lang(vim.bo[bufnr].filetype)

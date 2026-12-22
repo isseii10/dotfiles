@@ -61,7 +61,6 @@ register "user.extras.quicker"
 register "user.extras.remote-nvim"
 register "user.extras.render-markdown"
 register "user.extras.smart-splits"
-register "user.extras.statuscol"
 register "user.extras.treesj"
 
 require "user.lazy"

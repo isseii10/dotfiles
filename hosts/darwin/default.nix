@@ -76,10 +76,23 @@ in
   system.defaults.CustomUserPreferences."com.apple.controlcenter".AutoHideMenuBarOption = 1;
   system.defaults.CustomUserPreferences.NSGlobalDomain.AppleMenuBarVisibleInFullscreen = true;
 
-  # 無効にするシステムのショートカット。AppleSymbolicHotKeys は丸ごと書き換わるので、
+  # システムのショートカットの変更。AppleSymbolicHotKeys は丸ごと書き換わるので、
   # ここに書いていない項目は macOS の既定に戻る (設定画面で変えても適用のたびに消える)。
   # システムのショートカットはアプリの全体ショートカットより先に効くので、ランチャーに ⌘Space を譲るには Spotlight を切る
   system.defaults.CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+    # ⌘Esc: 次のウィンドウを操作対象にする (同じアプリのウィンドウを順に切り替える。⇧ を足すと逆順)。
+    # 既定の ⌘` は、Neo Ergo に ` の単独キーがなく押しにくい
+    "27" = {
+      enabled = true;
+      value = {
+        parameters = [ 65535 53 1048576 ];
+        type = "standard";
+      };
+    };
+    # 同じ ⌘Esc を既定で使う項目。残すと "27" と取り合うので切る (設定画面での名前は未確認。
+    # 260 はゲームオーバーレイと思われる)
+    "73" = disabledHotKey [ 65535 53 1048576 ];
+    "260" = disabledHotKey [ 65535 53 1048576 ];
     "64" = disabledHotKey [ 65535 49 1048576 ]; # ⌘Space: Spotlight 検索を表示
     "65" = disabledHotKey [ 65535 49 1572864 ]; # ⌥⌘Space: Finder の検索ウインドウを表示
   };

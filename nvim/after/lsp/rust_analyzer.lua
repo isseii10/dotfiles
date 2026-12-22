@@ -1,11 +1,8 @@
 return {
-  cmd = { "rust-analyzer" },
-  filetypes = { "rust" },
   settings = {
     ["rust-analyzer"] = {
-      checkOnSave = {
+      check = {
         command = "clippy",
-        enable = true,
       },
       cargo = {
         allFeatures = true,
@@ -13,7 +10,7 @@ return {
       procMacro = {
         enable = true,
       },
-      rustfmt = { enableRangeFormatting = true },
+      rustfmt = { rangeFormatting = { enable = true } },
     },
   },
 }

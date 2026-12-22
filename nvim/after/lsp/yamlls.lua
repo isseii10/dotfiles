@@ -1,9 +1,6 @@
 return {
-  cmd = { "yaml-language-server", "--stdio" },
-  filetypes = { "yaml", "yaml.docker-compose", "yaml.gitlab", "yaml.helm-values" },
-  root_markers = { ".git" },
   settings = {
-    yamlls = {
+    yaml = {
       schemaStore = {
         -- You must disable built-in schemaStore support if you want to use
         -- this plugin and its advanced options like `ignore`.

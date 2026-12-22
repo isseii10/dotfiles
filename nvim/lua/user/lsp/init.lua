@@ -64,7 +64,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 -- mason管理外のサーバーは明示的にenableする
--- (mason管理のサーバーはmason-lspconfigのautomatic_enable = trueで自動的にenableされる)
+-- (mason管理のサーバーはmason.luaのserversに書いたものをmason-lspconfigがenableする)
 -- after/lsp/*.luaはvim.lsp.enable()時にNeovimが自動でマージする
 vim.lsp.enable {
   "nil_ls", -- nix

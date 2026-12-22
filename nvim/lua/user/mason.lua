@@ -26,26 +26,27 @@ function M.config()
   }
 
   -- language servers
+  local servers = {
+    "lua_ls",
+    "gopls",
+    "ts_ls",
+    "jsonls",
+    "yamlls",
+    "html",
+    "cssls",
+    "tailwindcss",
+    "pyright",
+    "markdown_oxide", -- markdown
+    "bashls",
+    "prismals",
+    "buf_ls",
+    "tombi", -- toml
+    -- rust_analyzer (rustup) と clangd は mason で入れず、user.lsp で有効にする
+  }
   mason_lspconfig.setup {
-    ensure_installed = {
-      "lua_ls",
-      "gopls",
-      "ts_ls",
-      "jsonls",
-      "yamlls",
-      "html",
-      "cssls",
-      "tailwindcss",
-      "pyright",
-      "markdown_oxide", -- markdown
-      "bashls",
-      "prismals",
-      -- "rust_analyzer", -- rustupで管理する
-      "buf_ls",
-      "tombi", -- toml
-      -- "clangd", -- c/cpp -- 自分で入れる
-    },
-    automatic_enable = true,
+    ensure_installed = servers,
+    -- true にすると、formatter として入れた stylua や消し忘れたサーバーまで有効になる
+    automatic_enable = servers,
   }
 
   -- linters and formatters and etc.
@@ -57,8 +58,6 @@ function M.config()
       -- go
       "golangci-lint", -- linter
       "goimports", -- formatter
-      "gofumpt", -- formatter
-      "gomodifytags", -- go tags
       "delve", -- debugger
 
       -- rust
@@ -74,7 +73,6 @@ function M.config()
       "black", -- python formatter
 
       "shfmt",
-      "markdownlint", -- markdown
       "yamlfmt", -- yaml
 
       -- c/cpp

@@ -7,6 +7,7 @@ if vim.g.vscode then
 end
 
 require "user.autocmds"
+require "user.fold"
 
 local register = require("user.plugin_registry").register
 
@@ -60,8 +61,8 @@ register "user.extras.quicker"
 register "user.extras.remote-nvim"
 register "user.extras.render-markdown"
 register "user.extras.smart-splits"
+register "user.extras.statuscol"
 register "user.extras.treesj"
-register "user.extras.ufo"
 
 require "user.lazy"
 

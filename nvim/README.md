@@ -66,9 +66,6 @@ NVIM_APPNAME=isseii10/dotfiles/nvim nvim
 ### file-explorer
 
 + [FylerOrg/fyler.nvim](https://dotfyle.com/plugins/FylerOrg/fyler.nvim)
-### folding
-
-+ [kevinhwang91/nvim-ufo](https://dotfyle.com/plugins/kevinhwang91/nvim-ufo)
 ### formatting
 
 + [stevearc/conform.nvim](https://dotfyle.com/plugins/stevearc/conform.nvim)

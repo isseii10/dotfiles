@@ -4,7 +4,7 @@ vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
   end,
 })
 
-vim.filetype.add({
+vim.filetype.add {
   extension = {
     rest = "http",
   },
@@ -13,7 +13,7 @@ vim.filetype.add({
     [".*/zsh/zprofile"] = "zsh",
     [".*zshenv%.home"] = "zsh",
   },
-})
+}
 
 -- qで閉じられるようにする
 vim.api.nvim_create_autocmd({ "FileType" }, {
@@ -64,9 +64,10 @@ vim.api.nvim_create_autocmd("BufLeave", {
   end,
 })
 
-vim.api.nvim_create_autocmd({ "TextYankPost" }, {
+-- ヤンク・貼り付けした範囲を光らせる
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   callback = function()
-    vim.hl.on_yank { higroup = "Search", timeout = 200 }
+    vim.hl.hl_op { higroup = "Search", timeout = 200 }
   end,
 })
 

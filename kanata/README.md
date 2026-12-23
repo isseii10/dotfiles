@@ -60,4 +60,6 @@ sudo launchctl kickstart -k system/dev.kanata.kanata
 
 ログは `/var/log/kanata.log`。1MB を超えると newsyslog が `kanata.log.0` 〜 `.2` に回す (`kanata/darwin.nix`)。kanata は起動し直すまで回したあとの `.0` に書き続けるので、回した直後は `ls -lt /var/log/kanata.log*` でいちばん新しいものを見る。
 
+スリープ復帰のあとに Neo Ergo が効かなくなるのは、kanata がキーボードを掴み直すときに片方の口を閉じ忘れるため (`IOHIDDeviceOpen error: ... already open Neo Ergo` が出る。karabiner-driverkit 0.4.0 の不具合で、kanata v1.13.0 でも直っていない)。見張り役がログの `re-grabbing input devices` を見つけて kanata を起動し直す。上流で直ったら `kanata/darwin.nix` のこの処理は消す。
+
 kanata が動いているのにリマップが効かないときは、ログに `keyboard grabbed` が出ているかを見る。`macos-continue-if-no-devs-found` で、`macos-dev-names-include` に合うキーボードが見つかるまでエラーを出さずに待つので、名前が合っていないと待ち続けるだけになる。名前は `sudo /opt/kanata/bin/kanata --list` で確かめる。

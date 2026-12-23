@@ -27,9 +27,28 @@ let
         *)
           echo "$(/bin/date '+%H:%M:%S') $name connected, restarting kanata"
           /bin/launchctl kickstart -k system/dev.kanata.kanata
-          break
+          exit 0
           ;;
       esac
+    done
+    unset IFS
+
+    # スリープ復帰などで仮想キーボードとの接続が切れると、kanata はキーボードを放して掴み直す。
+    # このとき Neo Ergo のように同じ名前の口を2つ持つキーボードは、片方を閉じ忘れて掴み直せない
+    # (karabiner-driverkit 0.4.0 が名前ごとに1つしか覚えないため)。プロセスを起動し直せば解放される。
+    # ログの最後が「起動」でなく「掴み直し」なら起動し直す。回した直後の kanata は .0 に書くので両方見る。
+    # launchd の間隔は10秒なので、その間も2秒おきに見て早く気づく。
+    for _ in 1 2 3 4; do
+      last=$(/bin/cat /var/log/kanata.log.0 /var/log/kanata.log 2>/dev/null \
+        | /usr/bin/grep -aE 'kanata v.* starting|re-grabbing input devices' | /usr/bin/tail -n 1)
+      case "$last" in
+        *"re-grabbing input devices"*)
+          echo "$(/bin/date '+%H:%M:%S') input re-grabbed after output loss, restarting kanata"
+          /bin/launchctl kickstart -k system/dev.kanata.kanata
+          exit 0
+          ;;
+      esac
+      /bin/sleep 2
     done
   '';
 in

@@ -18,6 +18,7 @@ command = /bin/zsh -lc 'exec herdr'
 background-opacity = 0.90
 macos-titlebar-style = hidden
 macos-option-as-alt = left
+macos-icon = retro
 
 # ═══════════════════════════════════════════════════
 # keybind (wezterm の操作を herdr で再現する)

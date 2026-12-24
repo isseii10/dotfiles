@@ -20,3 +20,9 @@
 
 [include]
   path = ~/.config/delta/themes.gitconfig
+
+[pull]
+	rebase = merges
+
+[rebase]
+	autostash = true

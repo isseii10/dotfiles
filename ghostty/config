@@ -21,7 +21,7 @@ macos-option-as-alt = left
 # アイコンの配色は Moonfly に合わせる。screen-color は下から上へのグラデーション
 macos-icon = custom-style
 macos-icon-frame = plastic
-macos-icon-ghost-color = #79dac8
+macos-icon-ghost-color = #80a0ff
 macos-icon-screen-color = #080808,#323437
 
 # ═══════════════════════════════════════════════════

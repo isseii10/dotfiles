@@ -1,0 +1,33 @@
+inoremap <silent> jj <ESC>
+
+" Leader
+let mapleader = " "
+
+" コメントアウト
+nnoremap <leader>/ <Action>(CommentByLineComment)
+xnoremap <leader>/ <Action>(CommentByLineComment)
+
+" 検索
+set ignorecase
+set smartcase
+set hlsearch
+
+" 行番号
+set number
+set relativenumber
+
+" インデント
+set expandtab
+set shiftwidth=2
+set tabstop=2
+set smartindent
+
+" スクロール余白
+set scrolloff=10
+
+" clipboard
+set clipboard+=unnamedplus
+
+" ベル系
+set visualbell
+set noerrorbells

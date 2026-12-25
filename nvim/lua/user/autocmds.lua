@@ -46,13 +46,6 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
   end,
 })
 
-vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
-  pattern = { "*" },
-  callback = function()
-    vim.cmd "checktime"
-  end,
-})
-
 -- BufLeaveで保存する
 vim.api.nvim_create_autocmd("BufLeave", {
   pattern = "*",

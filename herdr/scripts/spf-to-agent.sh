@@ -21,7 +21,8 @@ notify() {
   "$herdr" notification show "spf → agent" --body "$1" >/dev/null 2>&1 || true
 }
 
-chooser="$(mktemp -t spf-to-agent)"
+# GNU の mktemp はテンプレートに X が要る
+chooser="$(mktemp -t spf-to-agent.XXXXXX)"
 trap 'rm -f "$chooser"' EXIT
 
 superfile --chooser-file "$chooser" || true

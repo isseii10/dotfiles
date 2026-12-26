@@ -25,8 +25,10 @@ export VISUAL="nvim"
 # obsidian
 export OBSIDIAN_VAULT_PATH="$HOME/obsidian/engineering"
 
-# Android Studio
-export ANDROID_HOME=$HOME/Library/Android/sdk
+# Android Studio (macOS の既定の場所)
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  export ANDROID_HOME=$HOME/Library/Android/sdk
+fi
 
 # resterm
 export RESTERM_CONFIG_DIR="$XDG_CONFIG_HOME/resterm"
@@ -81,5 +83,7 @@ if [ -d "$HOME/.docker/bin" ]; then
 fi
 
 # Android SDK ツール
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
-export PATH="$PATH:$ANDROID_HOME/emulator"
+if [ -n "$ANDROID_HOME" ]; then
+  export PATH="$PATH:$ANDROID_HOME/platform-tools"
+  export PATH="$PATH:$ANDROID_HOME/emulator"
+fi

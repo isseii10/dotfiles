@@ -29,13 +29,13 @@
         # unfree は明示したものだけ許可する
         config.allowUnfreePredicate =
           pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [ "google-chrome" ];
+          builtins.elem (nixpkgs.lib.getName pkg) [ "google-chrome" "obsidian" ];
       };
     in
     {
       homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        modules = [ ./home.nix ];
+        modules = [ ./home.nix ] ++ nixpkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux ./hosts/linux;
         extraSpecialArgs = { inherit username homeDirectory; };
       };
 

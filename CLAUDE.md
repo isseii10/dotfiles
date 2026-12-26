@@ -10,7 +10,7 @@
 - ツールが設定ディレクトリに状態を書き込むもの (herdr のソケットやログ、superfile の `theme/`) は、ディレクトリではなくファイル単位でリンクする。
 - リンク先に実ファイルが既にあると switch が止まる。`.bak` に退避してから適用する。
 - `git/config` だけは初回にコピーするテンプレート。編集しても `~/.config/git/config` には届かない。
-- CLI は `home.packages`、GUI アプリは `hosts/darwin` の homebrew casks で入れる。nixpkgs のバイナリ配布版 (ghostty-bin など) を home-manager の `~/Applications/Home Manager Apps` に置くと、Developer ID 署名のアプリは App Management で守られる。そのため、herdr のペインのように権限のないシェルからは適用が止まる (ペインは launchd 配下の `herdr server` の子で、home-manager に SSH 越しとみなされる)。
+- CLI は `home.packages`、GUI アプリは macOS では `hosts/darwin` の homebrew casks、Linux では `hosts/linux` の `home.packages` で入れる。nixpkgs のバイナリ配布版 (ghostty-bin など) を home-manager の `~/Applications/Home Manager Apps` に置くと、Developer ID 署名のアプリは App Management で守られる。そのため、herdr のペインのように権限のないシェルからは適用が止まる (ペインは launchd 配下の `herdr server` の子で、home-manager に SSH 越しとみなされる)。
 - unfree のパッケージを入れるときは、`flake.nix` の `allowUnfreePredicate` に名前を足す。
 
 ## skills

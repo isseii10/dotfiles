@@ -31,7 +31,7 @@ cd ~/dotfiles
 - 設定ファイルは `~/dotfiles/...` を直接指すシンボリックリンクにしている。中身を編集すればその場で反映され、再適用が要るのはパッケージやリンクを増減したときだけ。
 - リンク先に実ファイルが既にあると適用が止まる。`.bak` に退避してから適用し直す。
 - `git/config` は初回にコピーするだけのテンプレート。編集しても `~/.config/git/config` には届かない。
-- CLI は `home.nix` の `home.packages`、GUI アプリは `hosts/darwin` の homebrew casks で入れる。
+- CLI は `home.nix` の `home.packages`、GUI アプリは macOS では `hosts/darwin` の homebrew casks、Linux では `hosts/linux` の `home.packages` で入れる。
 
 ## 構成
 

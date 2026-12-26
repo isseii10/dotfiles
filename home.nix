@@ -85,6 +85,7 @@
       herdr
       hunk
       imagemagick
+      jq
       mermaid-cli
       plantuml
       protobuf

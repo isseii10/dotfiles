@@ -56,7 +56,7 @@ let
 in
 {
   # nixpkgs の kanata (版は flake.nix の nixpkgs-kanata で決まる) を固定の場所にコピーする。/nix/store のパスは更新のたびに変わり、入力監視と
-  # アクセシビリティの許可が外れるので、直接は指さない。中身が同じなら触らず、許可もそのまま残る。
+  # 「システムとアプリの保護の上書き」(旧アクセシビリティ) の許可が外れるので、直接は指さない。中身が同じなら触らず、許可もそのまま残る。
   # launchd の登録より前に動く extraActivation で置く (初回はまだ登録がないので kickstart の失敗は無視する)
   system.activationScripts.extraActivation.text = ''
     if ! /usr/bin/cmp -s ${kanata}/bin/kanata ${binary}; then
@@ -65,7 +65,7 @@ in
       /usr/bin/install -o root -g wheel -m 755 ${kanata}/bin/kanata ${binary}.new
       /bin/mv -f ${binary}.new ${binary}
       /bin/launchctl kickstart -k system/dev.kanata.kanata 2>/dev/null || true
-      echo "kanata was replaced: remove and re-add it in Accessibility and Input Monitoring (kanata/README.md)" >&2
+      echo "kanata was replaced: remove and re-add it in System & App Protection Override (formerly Accessibility) and Input Monitoring (kanata/README.md)" >&2
     fi
   '';
 

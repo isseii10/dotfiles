@@ -34,7 +34,13 @@ kanata は1つのプロセスが1つの設定ファイルを読む。`kanata.kbd
    - Karabiner-Elements (cask。上げ方は [`karabiner/README.md`](../karabiner/README.md))。kanata は Karabiner のドライバーを借りるので、ドライバーの版に合う kanata を使う。Karabiner 16・17 のドライバー v8 には kanata v1.13.0 以降が要る。
    - kanata 本体。nixpkgs のもの (版は `flake.nix` の `nixpkgs-kanata` で固定) を `/opt/kanata/bin/kanata` にコピーする (`kanata/darwin.nix`)。中身が変わったときだけ置き換えて起動し直す。
    - LaunchDaemon (`dev.kanata.kanata` と見張り役の `dev.kanata.rescan`、`kanata/darwin.nix`)。
-2. `sudo /opt/kanata/bin/kanata --macos-request-permissions` を実行し、システム設定の「入力監視」と「アクセシビリティ」で kanata をオンにする (一覧になければ「＋」で `/opt/kanata/bin/kanata` を追加)。
+2. `sudo /opt/kanata/bin/kanata --macos-request-permissions` を実行し、システム設定の「プライバシーとセキュリティ」にある「入力監視」と「システムとアプリの保護の上書き」で kanata をオンにする (一覧になければ「＋」で `/opt/kanata/bin/kanata` を追加)。「システムとアプリの保護の上書き」は macOS 27.3 からの名前で、macOS 26 までは「アクセシビリティ」。kanata のログには今も Accessibility と出る。27.3 の「アクセシビリティ」は支援技術のアプリ専用の別の項目。オンにするときの確認画面は、すべての「OK」を押すと許可できる。
+   ```
+   # システムとアプリの保護の上書き (macOS 26 まではアクセシビリティ)
+   open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+   # 入力監視
+   open "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
+   ```
 3. `sudo launchctl kickstart -k system/dev.kanata.kanata` で起動し直す。`/var/log/kanata.log` に `keyboard grabbed` が出れば動いている。
 
 kanata の版を上げると、次の `make darwin` で置き換わり、許可を付け直すまでリマップが止まる。
@@ -48,8 +54,8 @@ kanata は root で動き、キー入力をすべて読める。そのため次�
 - **バイナリは `/opt/kanata/bin/kanata` に root:wheel で置く。** ユーザーが書き込める場所 (`/usr/local/bin` など) だと、差し替えで root を取られる。`/nix/store` を直接指さないのは、更新のたびにパスが変わって許可が外れるため。
 - **使うのは `cmd` 無効版の `kanata` パッケージ。** 起動ログに `compiled to never allow cmd` と出る。`withCmd = true` にした版は設定からシェルを実行できる。
 - **起動引数は `-c` と `--no-wait` だけ。** TCP サーバー (`-p`) は外から操作する口になり、デバッグログ (`-d`・`-t`) は押したキーを記録しうる。
-- **起動は launchd から。** herdr のペインから sudo で起動すると、macOS は起動元の herdr の権限で判定するので、アクセシビリティが通らない。
-- **バイナリが置き換わったら (`make darwin` が知らせる)、アクセシビリティと入力監視の kanata を削除して追加し直す。** 仮の署名なので、macOS はファイルの中身で許可を覚えている。
+- **起動は launchd から。** herdr のペインから sudo で起動すると、macOS は起動元の herdr の権限で判定するので、「システムとアプリの保護の上書き」の許可が通らない。
+- **バイナリが置き換わったら (`make darwin` が知らせる)、「システムとアプリの保護の上書き」と「入力監視」の kanata を削除して追加し直す。** 仮の署名なので、macOS はファイルの中身で許可を覚えている。
 
 ## 設定を変えたら
 

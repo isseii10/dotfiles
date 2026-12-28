@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # kanata だけを取る、1.13.0 が入った版に固定した nixpkgs。この版以降の nixpkgs-unstable は
+    # aarch64-darwin で zig 0.16.0 をビルドできず、herdr が入らないので、全体はまだ上げられない。
+    # zig が直って nixpkgs を上げたら、この入力は消して kanata/darwin.nix を pkgs.kanata に戻す
+    nixpkgs-kanata.url = "github:nixos/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -16,6 +20,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-kanata,
       home-manager,
       nix-darwin,
       ...
@@ -40,6 +45,7 @@
       };
 
       darwinConfigurations.default = nix-darwin.lib.darwinSystem {
+        specialArgs.kanata = nixpkgs-kanata.legacyPackages.aarch64-darwin.kanata;
         modules = [
           ./hosts/darwin
           { nixpkgs.hostPlatform = "aarch64-darwin"; }

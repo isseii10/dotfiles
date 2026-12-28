@@ -1,6 +1,8 @@
 .PHONY: darwin linux home update
 
-# flake の入力をまとめて更新する。nixpkgs だけ上げると home-manager と版がずれるので、個別には上げない
+# flake の入力をまとめて更新する。nixpkgs だけ上げると home-manager と版がずれるので、個別には上げない。
+# 今は上げると herdr の依存の zig 0.16.0 がビルドできず、home-manager の適用が失敗する。
+# zig が直るまで実行しない (経緯と直ったあとの片付けは flake.nix の nixpkgs-kanata)
 update:
 	nix flake update
 

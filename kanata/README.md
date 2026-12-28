@@ -30,14 +30,14 @@ kanata は1つのプロセスが1つの設定ファイルを読む。`kanata.kbd
 
 ## 入れ方 (macOS)
 
-1. Karabiner-Elements を入れる (`make darwin` の cask。上げ方は [`karabiner/README.md`](../karabiner/README.md))。kanata は Karabiner のドライバーを借りるので、ドライバーの版に合う kanata を使う。Karabiner 16・17 のドライバー v8 には kanata v1.13.0 以降が要る。nixpkgs と Homebrew は 1.12.0 なので、[リリースページ](https://github.com/jtroo/kanata/releases) のバイナリを使う。
-2. zip のチェックサムを確かめ、`kanata_macos_arm64` を root だけが書き込める場所に置く。
-   ```
-   sudo mkdir -p /opt/kanata/bin
-   sudo install -o root -g wheel -m 755 kanata_macos_arm64 /opt/kanata/bin/kanata
-   ```
-3. `sudo /opt/kanata/bin/kanata --macos-request-permissions` を実行し、システム設定の「入力監視」と「アクセシビリティ」で kanata をオンにする (一覧になければ「＋」で `/opt/kanata/bin/kanata` を追加)。
-4. `make darwin` で LaunchDaemon (`dev.kanata.kanata` と見張り役の `dev.kanata.rescan`、`kanata/darwin.nix`) が入る。`/var/log/kanata.log` に `keyboard grabbed` が出れば動いている。
+1. `make darwin` で次のものが入る。
+   - Karabiner-Elements (cask。上げ方は [`karabiner/README.md`](../karabiner/README.md))。kanata は Karabiner のドライバーを借りるので、ドライバーの版に合う kanata を使う。Karabiner 16・17 のドライバー v8 には kanata v1.13.0 以降が要る。
+   - kanata 本体。nixpkgs のもの (版は `flake.nix` の `nixpkgs-kanata` で固定) を `/opt/kanata/bin/kanata` にコピーする (`kanata/darwin.nix`)。中身が変わったときだけ置き換えて起動し直す。
+   - LaunchDaemon (`dev.kanata.kanata` と見張り役の `dev.kanata.rescan`、`kanata/darwin.nix`)。
+2. `sudo /opt/kanata/bin/kanata --macos-request-permissions` を実行し、システム設定の「入力監視」と「アクセシビリティ」で kanata をオンにする (一覧になければ「＋」で `/opt/kanata/bin/kanata` を追加)。
+3. `sudo launchctl kickstart -k system/dev.kanata.kanata` で起動し直す。`/var/log/kanata.log` に `keyboard grabbed` が出れば動いている。
+
+kanata の版を上げると、次の `make darwin` で置き換わり、許可を付け直すまでリマップが止まる。
 
 VIA がキーボードを認識しないときは、メーカーの定義ファイル (JSON) を VIA の「Design」タブで読み込んでから、「Configure」の「Load Saved Layout」で `layout.json` を書き込む (Neo Ergo は https://qwertykeys.com/pages/fw の tri-mode 用)。
 
@@ -45,11 +45,11 @@ VIA がキーボードを認識しないときは、メーカーの定義ファ�
 
 kanata は root で動き、キー入力をすべて読める。そのため次の形を保つ。
 
-- **バイナリは `/opt/kanata/bin/kanata` に root:wheel で置く。** ユーザーが書き込める場所 (`/usr/local/bin` など) だと、差し替えで root を取られる。
-- **使うのは `cmd` 無効版の `kanata_macos_arm64`。** 起動ログに `compiled to never allow cmd` と出る。zip に同梱の `cmd_allowed` 版は設定からシェルを実行できる。
+- **バイナリは `/opt/kanata/bin/kanata` に root:wheel で置く。** ユーザーが書き込める場所 (`/usr/local/bin` など) だと、差し替えで root を取られる。`/nix/store` を直接指さないのは、更新のたびにパスが変わって許可が外れるため。
+- **使うのは `cmd` 無効版の `kanata` パッケージ。** 起動ログに `compiled to never allow cmd` と出る。`withCmd = true` にした版は設定からシェルを実行できる。
 - **起動引数は `-c` と `--no-wait` だけ。** TCP サーバー (`-p`) は外から操作する口になり、デバッグログ (`-d`・`-t`) は押したキーを記録しうる。
 - **起動は launchd から。** herdr のペインから sudo で起動すると、macOS は起動元の herdr の権限で判定するので、アクセシビリティが通らない。
-- **バイナリを置き換えたら、アクセシビリティと入力監視の kanata を削除して追加し直す。** 仮の署名なので、macOS はファイルの中身で許可を覚えている。
+- **バイナリが置き換わったら (`make darwin` が知らせる)、アクセシビリティと入力監視の kanata を削除して追加し直す。** 仮の署名なので、macOS はファイルの中身で許可を覚えている。
 
 ## 設定を変えたら
 

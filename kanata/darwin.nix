@@ -55,8 +55,15 @@ let
   binary = "/opt/kanata/bin/kanata";
 in
 {
-  # nixpkgs の kanata (版は flake.nix の nixpkgs-kanata で決まる) を固定の場所にコピーする。/nix/store のパスは更新のたびに変わり、入力監視と
-  # 「システムとアプリの保護の上書き」(旧アクセシビリティ) の許可が外れるので、直接は指さない。中身が同じなら触らず、許可もそのまま残る。
+  # nixpkgs の kanata (版は flake.nix の nixpkgs-kanata で決まる) を /opt/kanata/bin にコピーして使う。
+  # /nix/store を直接指さない理由:
+  # - 入力監視と「システムとアプリの保護の上書き」(旧アクセシビリティ) の許可は、パスとバイナリの中身に結びつく。
+  #   store のパスは中身が同じでも変わることがあり、そのたびに許可が外れる
+  # - 設定画面の「＋」で選ぶパスがいつも同じになり、一覧に古い store のパスが溜まらない
+  # 中身が同じなら触らないので許可は残る。中身が変わる更新では、コピーしていても許可の付け直しが要る。
+  # nixpkgs 版は /nix/store の libiconv を読み込むので、/opt に置いても /nix がマウントされるまでは起動できない
+  # (異常終了しても下の KeepAlive が起動し直す)。
+  #
   # launchd の登録より前に動く extraActivation で置く (初回はまだ登録がないので kickstart の失敗は無視する)
   system.activationScripts.extraActivation.text = ''
     if ! /usr/bin/cmp -s ${kanata}/bin/kanata ${binary}; then
@@ -92,11 +99,15 @@ in
     /var/log/kanata.log  root:wheel    644  3     1024     *    N
   '';
 
-  launchd.daemons.kanata-rescan.serviceConfig = {
-    Label = "dev.kanata.rescan";
-    ProgramArguments = [ "${rescan}" ];
-    StartInterval = 10;
-    StandardOutPath = "/var/log/kanata.log";
-    StandardErrorPath = "/var/log/kanata.log";
+  launchd.daemons.kanata-rescan = {
+    # スクリプトは /nix/store にあり、Mac の起動直後はまだ /nix がマウントされていないことがある。ProgramArguments で
+    # 直接指すと起動に失敗したまま再試行されないので、マウントを待ってから実行する command で書く
+    command = "${rescan}";
+    serviceConfig = {
+      Label = "dev.kanata.rescan";
+      StartInterval = 10;
+      StandardOutPath = "/var/log/kanata.log";
+      StandardErrorPath = "/var/log/kanata.log";
+    };
   };
 }

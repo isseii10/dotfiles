@@ -5,41 +5,50 @@
 # ユーザー名の違う Mac でもそのまま使える。
 let
   # kanata は起動時につながっていたキーボードしか登録しない (抜き差しなら掴み直す)。
-  # 起動時になかった外付けキーボードを後から掴ませるため、どれかが新しくつながった瞬間に kanata を起動し直す。
+  # 起動時に見つからなかったキーボードがつながっていたら、kanata を起動し直して掴ませる。
   # 名前は kanata.kbd の macos-dev-names-include と揃える。
   rescan = pkgs.writeShellScript "kanata-rescan" ''
-    state=/var/run/dev.kanata.rescan.present
+    retries=/var/run/dev.kanata.rescan.retries
+    # 回したあとも kanata は古いファイルに書き続けるので、残っている世代を古い順に全部読む
+    logs() {
+      /bin/cat /var/log/kanata.log.2 /var/log/kanata.log.1 /var/log/kanata.log.0 /var/log/kanata.log 2>/dev/null
+    }
+
+    # 前回の一覧と比べて「新しくつながった」を探すと、確認の合間に一瞬切れたものを見逃す (スリープ復帰では、
+    # 下の起動し直しと Neo Ergo の再接続が重なる)。そこで、kanata が最後の起動で見つけられなかったと書いた名前と、
+    # いまつながっているものを比べる。
+    started=$(logs | /usr/bin/grep -aE "kanata v.* starting|doesn't match any connected device|keyboard grabbed" \
+      | /usr/bin/awk '/kanata v.* starting/ { s = "" } { s = s $0 "\n" } END { printf "%s", s }')
     # hidutil はつながっている HID デバイスだけを一覧にする。ioreg で全プロパティを出すより十数倍軽い
     list=$(/usr/bin/hidutil list)
-    now=""
+    missed=""
     for name in "Neo Ergo" "Keychron K2"; do
-      if echo "$list" | /usr/bin/grep -q " $name "; then
-        now="$now$name;"
+      if echo "$started" | /usr/bin/grep -qF "'$name' doesn't match any connected device" \
+        && echo "$list" | /usr/bin/grep -q " $name "; then
+        missed="$missed$name;"
       fi
     done
-    prev=$(/bin/cat "$state" 2>/dev/null)
-    echo "$now" > "$state"
-    # 前回なかった名前が今回あれば、新しくつながったとみなす
-    IFS=';'
-    for name in $now; do
-      case ";$prev" in
-        *";$name;"*) ;;
-        *)
-          echo "$(/bin/date '+%H:%M:%S') $name connected, restarting kanata"
-          /bin/launchctl kickstart -k system/dev.kanata.kanata
-          exit 0
-          ;;
-      esac
-    done
-    unset IFS
+    if [ -n "$missed" ]; then
+      # 起動し直しても見つからないときに繰り返すと、本体キーボードまで使えなくなるので3回でやめる
+      n=$(/bin/cat "$retries" 2>/dev/null || echo 0)
+      if [ "$n" -lt 3 ]; then
+        echo $((n + 1)) > "$retries"
+        echo "$(/bin/date '+%H:%M:%S') $missed connected but not grabbed, restarting kanata"
+        /bin/launchctl kickstart -k system/dev.kanata.kanata
+        exit 0
+      fi
+    elif echo "$started" | /usr/bin/grep -qF "keyboard grabbed"; then
+      # 起動の途中 (まだ何も書いていない) では数え直さない
+      /bin/rm -f "$retries"
+    fi
 
     # スリープ復帰などで仮想キーボードとの接続が切れると、kanata はキーボードを放して掴み直す。
     # このとき Neo Ergo のように同じ名前の口を2つ持つキーボードは、片方を閉じ忘れて掴み直せない
     # (karabiner-driverkit 0.4.0 が名前ごとに1つしか覚えないため)。プロセスを起動し直せば解放される。
-    # ログの最後が「起動」でなく「掴み直し」なら起動し直す。回した直後の kanata は .0 に書くので両方見る。
+    # ログの最後が「起動」でなく「掴み直し」なら起動し直す。
     # launchd の間隔は10秒なので、その間も2秒おきに見て早く気づく。
     for _ in 1 2 3 4; do
-      last=$(/bin/cat /var/log/kanata.log.0 /var/log/kanata.log 2>/dev/null \
+      last=$(logs \
         | /usr/bin/grep -aE 'kanata v.* starting|re-grabbing input devices' | /usr/bin/tail -n 1)
       case "$last" in
         *"re-grabbing input devices"*)

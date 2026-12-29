@@ -24,7 +24,7 @@ space は左右どちらも、タップで space・ホールドで記号レイ�
 kanata は1つのプロセスが1つの設定ファイルを読む。`kanata.kbd` は Neo Ergo・Keychron K2・本体キーボードを `macos-dev-names-include` で掴んでいる。右 space の F24 は Neo Ergo にしかないので、K2 と本体キーボードの記号レイヤーは space (左 space と同じ時間だけの判定) で使う。本体キーボードの上の段 (明るさ・音量など) だけは `definputdevices` で押されたキーボードを見分けて振り替えている (kanata 経由だと macOS が素の F キーとして受け取るため)。
 
 - **同じ配列で使うキーボード**: `kanata.kbd` の `macos-dev-names-include` に名前を足す (名前は `sudo /opt/kanata/bin/kanata --list`)。
-  kanata は起動時につながっていたキーボードしか登録しない (登録したものは抜き差ししても掴み直す)。後からつなぐキーボードは、`kanata/darwin.nix` の見張り役 (`dev.kanata.rescan`、10秒おき) がつながった瞬間に kanata を起動し直して掴ませる。見張る名前は Neo Ergo と Keychron K2 なので、足したキーボードも後からつなぐならスクリプトの名前の一覧に足す。
+  kanata は起動時につながっていたキーボードしか登録しない (登録したものは抜き差ししても掴み直す)。後からつなぐキーボードは、`kanata/darwin.nix` の見張り役 (`dev.kanata.rescan`、10秒おき) が、kanata が起動時に見つけられなかったと記録した (`doesn't match any connected device`) キーボードがつながっているのを見つけると、kanata を起動し直して掴ませる (続けて3回まで)。見張る名前は Neo Ergo と Keychron K2 なので、足したキーボードも後からつなぐならスクリプトの名前の一覧に足す。
   Karabiner の `ignore` にも足す (足さないと Karabiner が先に掴む。[`karabiner/README.md`](../karabiner/README.md))。
 - **配列が違うキーボード**: キーボードごとの設定ファイル (`kanata/<キーボード>.kbd`、`via/<キーボード>/` と同じ名前) と LaunchDaemon (`kanata/darwin.nix`) を1つずつ足す。そのときに `kanata.kbd` も `kanata/neo_ergo.kbd` に改名し、LaunchDaemon の名前も揃える。
 

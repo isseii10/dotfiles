@@ -4,7 +4,7 @@
 
 ## 反映の仕組み (Nix)
 
-- nix-darwin + home-manager の flake で管理している。適用は `make darwin` (macOS) / `make home` (Linux)。`builtins.getEnv` を使うので `--impure` が要る。検証は `nix flake check --impure`。
+- nix-darwin + home-manager の flake で管理している。適用は `make darwin` (macOS) / `make linux` (Linux)。`builtins.getEnv` を使うので `--impure` が要る。検証は `nix flake check --impure`。
 - ツールごとのディレクトリに `default.nix` を置き、`home.nix` の `imports` に足す。
 - 設定ファイルは `mkOutOfStoreSymlink` で `~/dotfiles/...` を直接指す。中身の編集はその場で反映され、再適用が要るのはパッケージやリンクを増減したときだけ。リポジトリの場所は `~/dotfiles` 固定。
 - ツールが設定ディレクトリに状態を書き込むもの (herdr のソケットやログ、superfile の `theme/`) は、ディレクトリではなくファイル単位でリンクする。

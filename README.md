@@ -12,7 +12,7 @@ cd ~/dotfiles
 ./init.sh
 ```
 
-`init.sh` は Nix (macOS では Homebrew も) が無ければ入れ、macOS では nix-darwin と home-manager、Linux では home-manager を適用する。初回は `darwin-rebuild` も `home-manager` もまだ無いので、`make` ではなく `init.sh` を使う。終わったらターミナルを開き直す。
+`init.sh` は Nix (macOS では Homebrew も) が無ければ入れ、macOS では nix-darwin と home-manager、Linux では home-manager と kanata のサービスを適用する。初回は `darwin-rebuild` も `home-manager` もまだ無いので、`make` ではなく `init.sh` を使う。終わったらターミナルを開き直す。
 
 - nix-darwin の適用が `Unexpected files in /etc` で止まったら、挙がったファイル (Nix のインストーラが書き換えた `/etc/zshrc` など) を `*.before-nix-darwin` に改名して `./init.sh` をやり直す。
 
@@ -23,7 +23,8 @@ cd ~/dotfiles
 | コマンド | 内容 |
 |---|---|
 | `make darwin` | macOS。`darwin-rebuild switch` のあと `home-manager switch` |
-| `make home` | Linux (NixOS ではない)。`home-manager switch` のみ |
+| `make linux` | Linux (NixOS ではない)。`home-manager switch` のあと kanata のサービスを登録する |
+| `make home` | `home-manager switch` のみ (共通) |
 | `nix flake check --impure` | 検証 |
 
 `flake.nix` が `builtins.getEnv` でユーザー名とホームディレクトリを読むので、どれも `--impure` が要る。
@@ -55,7 +56,7 @@ cd ~/dotfiles
 ## Nix の外で入れるもの
 
 - herdr のプラグインは `herdr/default.nix` の `plugins` に書く。home-manager switch のたびに、まだ登録されていないものが入る。
-- kanata の許可 (macOS) とサービスの登録 (Linux、`make kanata`)、VIA のキーマップは手で行う。手順は [`kanata/README.md`](kanata/README.md)。
+- kanata の許可 (macOS) と VIA のキーマップは手で行う。手順は [`kanata/README.md`](kanata/README.md)。
 
 ## skills
 

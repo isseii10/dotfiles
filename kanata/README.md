@@ -51,9 +51,10 @@ VIA がキーボードを認識しないときは、メーカーの定義ファ�
 
 systemd を使うディストリビューション用 (NixOS を除く)。Karabiner のドライバーも、macOS のような許可の設定も要らない。
 
-1. `make home` で kanata 本体が入る (`kanata/linux.nix`)。
-2. `make kanata` で、root で動く systemd のサービス (`kanata/kanata.service`) を入れて起動する (`kanata/setup-linux.sh`、途中で sudo を使う)。`make home` のあとに `run make kanata` と出たら、kanata の版が変わっているので実行し直す。
-3. 日本語入力 (Mozc など) のキー設定で、無変換を「IME をオフ」、変換を「IME をオン」にする。⌘ 単体の英数・かなは、Linux では無変換・変換として届く (Linux の kanata に英数キーがないため)。
+1. `make linux` (初回は `init.sh`) で次のものが入る。
+   - kanata 本体 (`kanata/linux.nix`)。
+   - root で動く systemd のサービス (`kanata/kanata.service`)。`kanata/setup-linux.sh` が登録して起動する (途中で sudo を使う)。版もサービスの設定も変わっていなければ何もしない。ここだけやり直すなら `make kanata`。`make home` だけを実行して `run make kanata` と出たら、kanata の版が変わっているので実行する。
+2. 日本語入力 (Mozc など) のキー設定で、無変換を「IME をオフ」、変換を「IME をオン」にする。⌘ 単体の英数・かなは、Linux では無変換・変換として届く (Linux の kanata に英数キーがないため)。
 
 macOS と違うところ:
 

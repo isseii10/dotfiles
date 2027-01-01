@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# 初回のセットアップ。2回目からは make darwin / make home で適用する。
+# 初回のセットアップ。2回目からは make darwin / make linux で適用する。
 # 初回は darwin-rebuild も home-manager もまだ無いので、どちらも nix run で呼ぶ。
 
 # nix コマンドを flakes 付きで使う (Nix が flakes 無しで入っている端末でも通るように)
@@ -30,4 +30,9 @@ fi
 # home-manager の適用 (macOS / Linux 共通)
 nix run home-manager -- switch --flake . --impure
 
-echo "完了。ターミナルを開き直すと、次からは make darwin (macOS) / make home (Linux) で適用できる。"
+if [[ "$OSTYPE" == "linux"* ]]; then
+  # kanata をシステムのサービスとして入れる (sudo を使う)
+  ./kanata/setup-linux.sh
+fi
+
+echo "完了。ターミナルを開き直すと、次からは make darwin (macOS) / make linux (Linux) で適用できる。"

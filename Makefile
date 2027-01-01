@@ -1,4 +1,4 @@
-.PHONY: darwin linux home update
+.PHONY: darwin linux home kanata update
 
 # flake の入力をまとめて更新する。nixpkgs だけ上げると home-manager と版がずれるので、個別には上げない。
 # 今は上げると herdr の依存の zig 0.16.0 がビルドできず、home-manager の適用が失敗する。
@@ -17,3 +17,8 @@ linux: home
 # home-manager の適用（共通）
 home:
 	home-manager switch --flake . --impure
+
+# Linux: kanata をシステムのサービスとして入れる (sudo を使う)。make home のあとに実行する。
+# kanata の版か kanata/kanata.service を変えたら実行し直す
+kanata:
+	./kanata/setup-linux.sh

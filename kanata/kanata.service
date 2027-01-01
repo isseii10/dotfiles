@@ -1,0 +1,26 @@
+# kanata の systemd サービス (Linux)。kanata/setup-linux.sh が @CONFIG@ を置き換えて /etc/systemd/system に置く
+[Unit]
+Description=kanata keyboard remapper
+# バイナリは /nix/store、設定はホームの dotfiles にある
+RequiresMountsFor=/nix/store @CONFIG@
+
+[Service]
+# /usr/bin/env を挟むのは SELinux のため。systemd は /nix/store のファイルを直接実行できない (203/EXEC になる)。
+# --no-wait: エラー時に Enter 待ちで止まらず終了し、Restart で起動し直させる
+ExecStart=/usr/bin/env /nix/var/nix/gcroots/kanata/bin/kanata -c @CONFIG@ --no-wait
+Restart=on-failure
+RestartSec=3
+SyslogIdentifier=kanata
+
+# root で動き、キー入力をすべて読めるので、要るもの (入力デバイスと設定ファイルの読み取り) だけに絞る
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+DevicePolicy=closed
+DeviceAllow=char-input rw
+DeviceAllow=/dev/uinput rw
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -47,7 +47,26 @@ kanata の版を上げると、次の `make darwin` で置き換わり、許可�
 
 VIA がキーボードを認識しないときは、メーカーの定義ファイル (JSON) を VIA の「Design」タブで読み込んでから、「Configure」の「Load Saved Layout」で `layout.json` を書き込む (Neo Ergo は https://qwertykeys.com/pages/fw の tri-mode 用)。
 
-## 権限とセキュリティ
+## 入れ方 (Linux)
+
+systemd を使うディストリビューション用 (NixOS を除く)。Karabiner のドライバーも、macOS のような許可の設定も要らない。
+
+1. `make home` で kanata 本体が入る (`kanata/linux.nix`)。
+2. `make kanata` で、root で動く systemd のサービス (`kanata/kanata.service`) を入れて起動する (`kanata/setup-linux.sh`、途中で sudo を使う)。`make home` のあとに `run make kanata` と出たら、kanata の版が変わっているので実行し直す。
+3. 日本語入力 (Mozc など) のキー設定で、無変換を「IME をオフ」、変換を「IME をオン」にする。⌘ 単体の英数・かなは、Linux では無変換・変換として届く (Linux の kanata に英数キーがないため)。
+
+macOS と違うところ:
+
+- `kanata.kbd` は共用で、違うところは `(platform (linux) ...)` に分けている。
+- 名前で絞らず、つながっているキーボードを全部掴む。あとからつないだものも kanata が自分で掴むので、見張り役はない。
+- F キーはどのキーボードでもそのまま送る (`definputdevices` が macOS 専用で、キーボードを見分けられないため)。
+- ⌘ は Super として届く。GNOME で Super 単体のアクティビティ画面は切ってある (⌘+hjkl のたびに開くため。`kanata/linux.nix`)。
+
+設定を変えたら `kanata --check -c ~/dotfiles/kanata/kanata.kbd` で確かめ、`sudo systemctl restart kanata`。ログは `journalctl -u kanata`。
+
+ユーザーのサービスにしないのは、自分を `input` グループに入れる必要があり、そうすると自分の権限で動くすべてのプログラムがキー入力を読めるようになるため。
+
+## 権限とセキュリティ (macOS)
 
 kanata は root で動き、キー入力をすべて読める。そのため次の形を保つ。
 
@@ -57,7 +76,7 @@ kanata は root で動き、キー入力をすべて読める。そのため次�
 - **起動は launchd から。** herdr のペインから sudo で起動すると、macOS は起動元の herdr の権限で判定するので、「システムとアプリの保護の上書き」の許可が通らない。
 - **バイナリが置き換わったら (`make darwin` が知らせる)、「システムとアプリの保護の上書き」と「入力監視」の kanata を削除して追加し直す。** 仮の署名なので、macOS はファイルの中身で許可を覚えている。
 
-## 設定を変えたら
+## 設定を変えたら (macOS)
 
 ```
 /opt/kanata/bin/kanata --check -c ~/dotfiles/kanata/kanata.kbd

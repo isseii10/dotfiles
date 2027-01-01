@@ -2,6 +2,8 @@
 
 # Linux だけの home-manager の設定。flake.nix が Linux のときだけ読み込む
 {
+  imports = [ ../../kanata/linux.nix ];
+
   # NixOS 以外のディストリビューションで、Nix で入れたアプリの .desktop や terminfo などを見つけられるようにする。
   # NixOS では要らないので false にする
   targets.genericLinux.enable = true;

@@ -55,7 +55,7 @@ cd ~/dotfiles
 ## Nix の外で入れるもの
 
 - herdr のプラグインは `herdr/default.nix` の `plugins` に書く。home-manager switch のたびに、まだ登録されていないものが入る。
-- kanata のバイナリと VIA のキーマップは手で入れる。手順は [`kanata/README.md`](kanata/README.md)。
+- kanata の許可 (macOS) とサービスの登録 (Linux、`make kanata`)、VIA のキーマップは手で行う。手順は [`kanata/README.md`](kanata/README.md)。
 
 ## skills
 
